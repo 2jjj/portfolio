@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 
 const siteSchema = z.object({
-  hero_description: z.string().max(500, "Maximo 500 caracteres").optional().default(""),
+  hero_description: z.string().max(500, "Máximo 500 caracteres").optional().default(""),
   stats_years: z.string().optional().default("4"),
   stats_projects: z.string().optional().default("10"),
   hero_phrases: z.string().optional().default(""),
@@ -24,13 +24,14 @@ const siteSchema = z.object({
   resume_path: z.string().max(200).optional().default(""),
 });
 
-type SiteFormData = z.infer<typeof siteSchema>;
+type SiteFormData = z.output<typeof siteSchema>;
+type SiteFormInput = z.input<typeof siteSchema>;
 
 const AdminSite = () => {
   const { data, isLoading } = useAdminSite();
   const updateMutation = useUpdateSite();
 
-  const form = useForm<SiteFormData>({
+  const form = useForm<SiteFormInput, unknown, SiteFormData>({
     resolver: zodResolver(siteSchema),
     defaultValues: {
       hero_description: "",
@@ -121,7 +122,7 @@ const AdminSite = () => {
               <FormItem><FormLabel>LinkedIn</FormLabel><FormControl><Input placeholder="https://linkedin.com/in/..." {...field} /></FormControl><FormMessage /></FormItem>
             )} />
             <FormField control={form.control} name="public_email" render={({ field }) => (
-              <FormItem><FormLabel>E-mail publico</FormLabel><FormControl><Input type="email" placeholder="voce@email.com" {...field} /></FormControl><FormMessage /></FormItem>
+              <FormItem><FormLabel>E-mail público</FormLabel><FormControl><Input type="email" placeholder="voce@email.com" {...field} /></FormControl><FormMessage /></FormItem>
             )} />
             <FormField control={form.control} name="site_url" render={({ field }) => (
               <FormItem><FormLabel>URL do site</FormLabel><FormControl><Input placeholder="https://..." {...field} /></FormControl><FormMessage /></FormItem>

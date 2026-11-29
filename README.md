@@ -64,7 +64,7 @@ portfolio/
 │   ├── editorial.css        # Camada de acabamento e motion (após index.css)
 │   └── index.css            # Tokens, layout e estilos base
 ├── server/
-│   ├── routes/              # projects, site, skills, auth, jobs, maintenance
+│   ├── routes/              # projects, site, skills, auth, maintenance
 │   ├── middleware/          # Auth e validação
 │   └── db.js                # Pool e schema
 ├── migrations/              # 001 → 007, idempotentes

@@ -32,7 +32,6 @@ const Footer = () => {
             <Link to="/curriculo">Currículo</Link>
             <Link to="/servicos">Serviços</Link>
             <Link to="/arquitetura">Arquitetura</Link>
-            <Link to="/admin">Gerenciar</Link>
           </nav>
         </div>
 

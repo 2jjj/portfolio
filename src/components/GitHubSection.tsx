@@ -42,12 +42,16 @@ const GitHubSection = () => {
               <p>{repo.description || "Repositório público no GitHub."}</p>
               <div className="github-meta">
                 <span>{repo.language || "Código"}</span>
-                <span>
-                  <Star size={13} /> {repo.stargazers_count}
-                </span>
-                <span>
-                  <GitFork size={13} /> {repo.forks_count}
-                </span>
+                {repo.stargazers_count > 0 && (
+                  <span aria-label={`${repo.stargazers_count} estrelas`}>
+                    <Star size={13} aria-hidden="true" /> {repo.stargazers_count}
+                  </span>
+                )}
+                {repo.forks_count > 0 && (
+                  <span aria-label={`${repo.forks_count} forks`}>
+                    <GitFork size={13} aria-hidden="true" /> {repo.forks_count}
+                  </span>
+                )}
               </div>
             </a>
           ))}

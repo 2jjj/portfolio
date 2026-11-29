@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const projectSchema = z.object({
-  title: z.string().min(1, "Titulo e obrigatorio").max(80, "Maximo 80 caracteres"),
-  description: z.string().max(500, "Maximo 500 caracteres").optional().default(""),
+  title: z.string().min(1, "Título é obrigatório").max(80, "Máximo 80 caracteres"),
+  description: z.string().max(500, "Máximo 500 caracteres").optional().default(""),
   category: z.enum(["Back-End", "Front-End", "Full Stack", "DevOps", "Mobile", "Outro"]).optional().default("Back-End"),
   tags: z.array(z.string().max(30)).max(10).optional().default([]),
   image: z.string().max(500).optional().default(""),
@@ -29,7 +29,7 @@ export const projectSchema = z.object({
 });
 
 export const projectUpdateSchema = z.object({
-  title: z.string().min(1, "Titulo e obrigatorio").max(80).optional(),
+  title: z.string().min(1, "Título é obrigatório").max(80).optional(),
   description: z.string().max(500).optional(),
   category: z.enum(["Back-End", "Front-End", "Full Stack", "DevOps", "Mobile", "Outro"]).optional(),
   tags: z.array(z.string().max(30)).max(10).optional(),
@@ -57,14 +57,14 @@ export const projectUpdateSchema = z.object({
 });
 
 export const skillSchema = z.object({
-  title: z.string().min(1, "Nome da skill e obrigatorio").max(40),
+  title: z.string().min(1, "Nome da skill é obrigatório").max(40),
   category: z.string().min(1).max(30),
   level: z.number().min(1).max(100),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Cor deve ser hexadecimal"),
 });
 
 export const skillsUpdateSchema = z.object({
-  skills: z.array(skillSchema).min(1, "Pelo menos uma skill e obrigatoria"),
+  skills: z.array(skillSchema).min(1, "Pelo menos uma skill é obrigatória"),
 });
 
 export const aboutUpdateSchema = z.object({
@@ -84,12 +84,12 @@ export const resumeDataSchema = z
     github: z.string().max(300).optional(),
     site: z.string().max(300).optional(),
     summary: z.string().max(4000).optional(),
-    experiences: z.array(z.record(z.unknown())).max(20).optional(),
-    education: z.array(z.record(z.unknown())).max(20).optional(),
-    skills: z.array(z.record(z.unknown())).max(80).optional(),
-    projects: z.array(z.record(z.unknown())).max(30).optional(),
-    languages: z.array(z.record(z.unknown())).max(20).optional(),
-    certifications: z.array(z.record(z.unknown())).max(30).optional(),
+    experiences: z.array(z.record(z.string(), z.unknown())).max(20).optional(),
+    education: z.array(z.record(z.string(), z.unknown())).max(20).optional(),
+    skills: z.array(z.record(z.string(), z.unknown())).max(80).optional(),
+    projects: z.array(z.record(z.string(), z.unknown())).max(30).optional(),
+    languages: z.array(z.record(z.string(), z.unknown())).max(20).optional(),
+    certifications: z.array(z.record(z.string(), z.unknown())).max(30).optional(),
     updatedAt: z.string().max(40).optional(),
   })
   .passthrough();
@@ -113,7 +113,7 @@ export const siteUpdateSchema = z.object({
 });
 
 export const loginSchema = z.object({
-  password: z.string().min(1, "Senha e obrigatoria"),
+  password: z.string().min(1, "Senha é obrigatória"),
 });
 
 export function validate(schema) {
@@ -124,7 +124,7 @@ export function validate(schema) {
         field: i.path.join("."),
         message: i.message,
       }));
-      return res.status(400).json({ error: "Dados invalidos", details: errors });
+      return res.status(400).json({ error: "Dados inválidos", details: errors });
     }
     req.body = result.data;
     next();
@@ -139,7 +139,7 @@ export function validateQuery(schema) {
         field: i.path.join("."),
         message: i.message,
       }));
-      return res.status(400).json({ error: "Parametros invalidos", details: errors });
+      return res.status(400).json({ error: "Parâmetros inválidos", details: errors });
     }
     req.validatedQuery = result.data;
     next();

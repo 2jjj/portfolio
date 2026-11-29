@@ -49,3 +49,8 @@ bun.lockb
 
 .vercel
 .env*
+
+# Artefatos locais (screenshots de revisao, dados gerados por apps externos)
+.taste-skill/
+public/jobs.json
+public/freelance.json

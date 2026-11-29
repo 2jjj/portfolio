@@ -15,7 +15,6 @@ import skillsRoutes from "./routes/skills.js";
 import siteRoutes from "./routes/site.js";
 import resumeRoutes from "./routes/resume.js";
 import githubRoutes from "./routes/github.js";
-import jobsRoutes from "./routes/jobs.js";
 import maintenanceRoutes from "./routes/maintenance.js";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./lib/swagger.js";
@@ -158,7 +157,6 @@ app.use("/api/skills", skillsRoutes);
 app.use("/api/site", siteRoutes);
 app.use("/api/resume", resumeRoutes);
 app.use("/api/github", githubRoutes);
-app.use("/api/jobs", jobsRoutes);
 app.use("/api/maintenance", maintenanceRoutes);
 
 if (process.env.NODE_ENV === "production" && !process.env.VERCEL) {
