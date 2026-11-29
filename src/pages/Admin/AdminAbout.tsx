@@ -14,13 +14,14 @@ const aboutSchema = z.object({
   about_secondary: z.string().max(2000, "Maximo 2000 caracteres").optional().default(""),
 });
 
-type AboutFormData = z.infer<typeof aboutSchema>;
+type AboutFormData = z.output<typeof aboutSchema>;
+type AboutFormInput = z.input<typeof aboutSchema>;
 
 const AdminAbout = () => {
   const { data, isLoading } = useAdminAbout();
   const updateMutation = useUpdateAbout();
 
-  const form = useForm<AboutFormData>({
+  const form = useForm<AboutFormInput, unknown, AboutFormData>({
     resolver: zodResolver(aboutSchema),
     defaultValues: { about_text: "", about_secondary: "" },
   });

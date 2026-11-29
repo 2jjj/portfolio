@@ -36,7 +36,8 @@ const projectSchema = z.object({
   metrics: z.string().optional().default(""),
 });
 
-type ProjectFormData = z.infer<typeof projectSchema>;
+type ProjectFormData = z.output<typeof projectSchema>;
+type ProjectFormInput = z.input<typeof projectSchema>;
 
 const AdminProjectForm = () => {
   const { id } = useParams();
@@ -48,7 +49,7 @@ const AdminProjectForm = () => {
   const createMutation = useCreateProject();
   const updateMutation = useUpdateProject();
 
-  const form = useForm<ProjectFormData>({
+  const form = useForm<ProjectFormInput, unknown, ProjectFormData>({
     resolver: zodResolver(projectSchema),
     defaultValues: {
       title: "",

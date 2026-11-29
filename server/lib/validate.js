@@ -84,12 +84,12 @@ export const resumeDataSchema = z
     github: z.string().max(300).optional(),
     site: z.string().max(300).optional(),
     summary: z.string().max(4000).optional(),
-    experiences: z.array(z.record(z.unknown())).max(20).optional(),
-    education: z.array(z.record(z.unknown())).max(20).optional(),
-    skills: z.array(z.record(z.unknown())).max(80).optional(),
-    projects: z.array(z.record(z.unknown())).max(30).optional(),
-    languages: z.array(z.record(z.unknown())).max(20).optional(),
-    certifications: z.array(z.record(z.unknown())).max(30).optional(),
+    experiences: z.array(z.record(z.string(), z.unknown())).max(20).optional(),
+    education: z.array(z.record(z.string(), z.unknown())).max(20).optional(),
+    skills: z.array(z.record(z.string(), z.unknown())).max(80).optional(),
+    projects: z.array(z.record(z.string(), z.unknown())).max(30).optional(),
+    languages: z.array(z.record(z.string(), z.unknown())).max(20).optional(),
+    certifications: z.array(z.record(z.string(), z.unknown())).max(30).optional(),
     updatedAt: z.string().max(40).optional(),
   })
   .passthrough();

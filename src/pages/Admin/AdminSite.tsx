@@ -24,13 +24,14 @@ const siteSchema = z.object({
   resume_path: z.string().max(200).optional().default(""),
 });
 
-type SiteFormData = z.infer<typeof siteSchema>;
+type SiteFormData = z.output<typeof siteSchema>;
+type SiteFormInput = z.input<typeof siteSchema>;
 
 const AdminSite = () => {
   const { data, isLoading } = useAdminSite();
   const updateMutation = useUpdateSite();
 
-  const form = useForm<SiteFormData>({
+  const form = useForm<SiteFormInput, unknown, SiteFormData>({
     resolver: zodResolver(siteSchema),
     defaultValues: {
       hero_description: "",
