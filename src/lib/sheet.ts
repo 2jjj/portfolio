@@ -1,4 +1,4 @@
-/** Manifesto do contact sheet - titulos, linguagens e anos puxados do GitHub (2jjj). */
+/** Manifesto do contact sheet - títulos, linguagens e anos puxados do GitHub (2jjj). */
 export type SheetRun = {
   slug: string;
   title: string;
@@ -13,7 +13,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "kamikaze-bot",
     title: "Kamikaze Bot",
-    note: "Vendas pelo WhatsApp para a Kamikaze Sports: catalogo, variacao, pedido e painel. 219 produtos, 568 variacoes, 63 testes.",
+    note: "Vendas pelo WhatsApp para a Kamikaze Sports: catálogo, variação, pedido e painel. 219 produtos, 568 variações, 63 testes.",
     meta: "Full stack · vendido",
     year: "2025",
     frames: ["/projetos/kamikaze/catalogo.png", "/projetos/kamikaze/inbox.png", "/projetos/kamikaze/kanban.png", "/projetos/kamikaze/pedidos.png", "/projetos/kamikaze/cover.png"],
@@ -22,15 +22,15 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "importflow",
     title: "ImportFlow",
-    note: "SaaS de importacao com checkout Pix: dois gateways, Pix e boleto, cinco Edge Functions e webhook com HMAC.",
-    meta: "SaaS · autorais",
+    note: "SaaS de importação com checkout Pix: dois gateways, Pix e boleto, cinco Edge Functions e webhook com HMAC.",
+    meta: "SaaS · autoral",
     year: "2025",
     frames: ["/projetos/importflow/painel.png", "/projetos/importflow/cover.png"],
   },
   {
     slug: "startanewday",
     title: "StartANewDay",
-    note: "Maquina de vagas: coleta, filtro de Brasil e stack junior, proposta em 99Freelas e aviso no Discord. Tudo local.",
+    note: "Máquina de vagas: coleta, filtro de Brasil e stack júnior, proposta em 99Freelas e aviso no Discord. Tudo local.",
     meta: "Automação · em produção",
     year: "2025",
     frames: ["/projetos/startanewday/pipeline.png", "/projetos/startanewday/cover.png"],
@@ -38,15 +38,28 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "arquivo-pokemon",
     title: "Arquivo",
-    note: "Acervo de cartas com preco por edicao: 25 cartas, 16 abaixo da mediana da Liga e venda fechada.",
-    meta: "Full stack · autorais",
+    note: "Acervo de cartas com preço por edição: 25 cartas, 16 abaixo da mediana da Liga e venda fechada.",
+    meta: "Full stack · autoral",
     year: "2024",
     frames: ["/projetos/arquivo/hero.jpg", "/projetos/arquivo/cover.png", "/projetos/arquivo/acervo.jpg", "/projetos/arquivo/mewtwo.jpg"],
   },
   {
+    slug: "colheita-estelar",
+    title: "Colheita Estelar",
+    note: "Simulador de fazenda publicado no Roblox: clima com mutações, loja sincronizada entre servidores, compras idempotentes e passe de temporada. Tudo em Luau com Rojo.",
+    meta: "Jogo · solo",
+    year: "2026",
+    frames: [
+      "/projetos/colheita-estelar/thumb_1_titulo.jpg",
+      "/projetos/colheita-estelar/thumb_2_mutacoes.jpg",
+      "/projetos/colheita-estelar/thumb_3_gigantes.jpg",
+      "/projetos/colheita-estelar/icone.jpg",
+    ],
+  },
+  {
     slug: "2jjj",
     title: "2jjj",
-    note: "Desenvolvedor back-end  Node.js, Go e PostgreSQL. Engenharia da Computao na Unaerp.",
+    note: "Desenvolvedor back-end — Node.js, Go e PostgreSQL. Engenharia da Computação na Unaerp.",
     meta: "Código · GitHub",
     year: "2021",
     frames: ["/projetos/2jjj/github.png"],
@@ -54,7 +67,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "ally",
     title: "Ally",
-    note: "Repositorio publico no GitHub.",
+    note: "Repositório público no GitHub.",
     meta: "Java · GitHub",
     year: "2021",
     frames: ["/projetos/ally/github.png"],
@@ -70,7 +83,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "cron-help",
     title: "Cron Help",
-    note: "CLI que traduz expresses cron para texto em portugus e lista prximas execues.",
+    note: "CLI que traduz expressões cron para texto em português e lista as próximas execuções.",
     meta: "JavaScript · GitHub",
     year: "2026",
     frames: ["/projetos/cron-help/terminal.png", "/projetos/cron-help/github.png"],
@@ -78,7 +91,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "detoxdigital",
     title: "Detox Digital",
-    note: "Um sistema que combina um backend em Spring Boot com uma extenso Chrome pra monitorar quanto tempo voc gasta em sites distrativos e te avisar quando",
+    note: "Um sistema que combina um backend em Spring Boot com uma extensão Chrome pra monitorar quanto tempo você gasta em sites distrativos e te avisar quando",
     meta: "Java · GitHub",
     year: "2026",
     frames: ["/projetos/detoxdigital/dashboard.png", "/projetos/detoxdigital/cover.png", "/projetos/detoxdigital/extensao.png"],
@@ -94,7 +107,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "flappy-bird",
     title: "Flappy Bird",
-    note: "Uma cpia do jogo flappy bird com GMS",
+    note: "Uma cópia do jogo flappy bird com GMS",
     meta: "Yacc · GitHub",
     year: "2021",
     frames: ["/projetos/flappy-bird/github.png"],
@@ -118,7 +131,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "gofetch",
     title: "Gofetch",
-    note: "Cliente HTTP em Go, zero dependncias, com retry, backoff exponencial e rate limit.",
+    note: "Cliente HTTP em Go, zero dependências, com retry, backoff exponencial e rate limit.",
     meta: "Go · GitHub",
     year: "2026",
     frames: ["/projetos/gofetch/repo.png", "/projetos/gofetch/github.png"],
@@ -134,7 +147,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "graficos-precos",
     title: "Graficos Precos",
-    note: "plotando preo de celulares e coisas",
+    note: "plotando preço de celulares e coisas",
     meta: "Jupyter Notebook · GitHub",
     year: "2021",
     frames: ["/projetos/graficos-precos/github.png"],
@@ -150,7 +163,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "omniroute",
     title: "OmniRoute",
-    note: "Never stop coding. Free MIT AI gateway: one endpoint, 290+ providers (90+ free), 500+ models  Kimi, Claude, GPT, OpenAI, Gemini, GLM, DeepSeek, MiniM",
+    note: "Never stop coding. Free MIT AI gateway: one endpoint, 290+ providers (90+ free), 500+ models — Kimi, Claude, GPT, OpenAI, Gemini, GLM, DeepSeek, MiniM",
     meta: "Código · GitHub",
     year: "2026",
     frames: ["/projetos/omniroute/github.png"],
@@ -166,7 +179,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "plugins",
     title: "Plugins",
-    note: "testando negcios",
+    note: "testando negócios",
     meta: "Java · GitHub",
     year: "2021",
     frames: ["/projetos/plugins/github.png"],
@@ -182,7 +195,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "portfolio",
     title: "Portfolio",
-    note: "Portflio de desenvolvedor back-end: React + Express + PostgreSQL, painel admin, currculo com anlise ATS e pipeline de vagas.",
+    note: "Portfólio de desenvolvedor back-end: React + Express + PostgreSQL, painel admin, currículo com análise ATS e pipeline de vagas.",
     meta: "TypeScript · GitHub",
     year: "2025",
     frames: ["/projetos/portfolio/github.png"],
@@ -206,7 +219,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "reconkit",
     title: "Reconkit",
-    note: "Toolkit de recon para bug bounty: subdomnios, port scan, HTTP probe, headers, segredos e fingerprinting. Stdlib only.",
+    note: "Toolkit de recon para bug bounty: subdomínios, port scan, HTTP probe, headers, segredos e fingerprinting. Stdlib only.",
     meta: "Python · GitHub",
     year: "2026",
     frames: ["/projetos/reconkit/terminal.png", "/projetos/reconkit/github.png"],
@@ -214,7 +227,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "resolute",
     title: "Resolute",
-    note: "Repositorio publico no GitHub.",
+    note: "Repositório público no GitHub.",
     meta: "JavaScript · GitHub",
     year: "2021",
     frames: ["/projetos/resolute/github.png"],
@@ -222,7 +235,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "scraper",
     title: "Scraper",
-    note: "scraper de badges de usurios de um determinado servidor.",
+    note: "scraper de badges de usuários de um determinado servidor.",
     meta: "Python · GitHub",
     year: "2022",
     frames: ["/projetos/scraper/github.png"],
@@ -246,7 +259,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "use-debounce",
     title: "Use Debounce",
-    note: "Coleo de hooks React: debounce, throttle, debounced callback, interval e timeout.",
+    note: "Coleção de hooks React: debounce, throttle, debounced callback, interval e timeout.",
     meta: "TypeScript · GitHub",
     year: "2026",
     frames: ["/projetos/use-debounce/github.png"],
@@ -254,7 +267,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "vscode-discloud",
     title: "Vscode Discloud",
-    note: "Esta extenso facilita a hospedagem e o gerenciamento de aplicaes na Discloud pelo Visual Studio Code.",
+    note: "Esta extensão facilita a hospedagem e o gerenciamento de aplicações na Discloud pelo Visual Studio Code.",
     meta: "Código · GitHub",
     year: "2026",
     frames: ["/projetos/vscode-discloud/github.png"],
@@ -262,7 +275,7 @@ export const SHEET_RUNS: SheetRun[] = [
   {
     slug: "zshrc",
     title: "Zshrc",
-    note: "Projeto de zshrc  por Pedro Sakamoto (full stack, React/Node/Java).",
+    note: "Projeto de zshrc — por Pedro Sakamoto (full stack, React/Node/Java).",
     meta: "Shell · GitHub",
     year: "2021",
     frames: ["/projetos/zshrc/github.png"],

@@ -18,6 +18,7 @@ const Hero = () => {
   const availability = siteData?.availability || "Seg a sex, 13h às 19h · e à noite quando precisa";
   const location = siteData?.location || "Ribeirão Preto, SP";
   const email = siteData?.public_email || "pedrosakamoto27@gmail.com";
+  const githubUrl = siteData?.github_url || "https://github.com/2jjj";
   const description =
     siteData?.hero_description ||
     "Sites, e-commerces, bots de WhatsApp, automações e APIs com Pix — do banco à tela, com deploy.";
@@ -77,6 +78,14 @@ const Hero = () => {
               Ver trabalhos ↓
             </a>
             <a
+              href={githubUrl}
+              className="hero-text-link"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a
               ref={ctaCvRef}
               href="/curriculo/curriculo-pedro-sakamoto.pdf"
               className="hero-text-link hero-magnet"
@@ -103,7 +112,7 @@ const Hero = () => {
         <div>
           <dt>Projetos</dt>
           <dd>
-            <span className="num">15</span> publicados · <span className="num">1</span> vendido
+            <span className="num">16</span> publicados · <span className="num">1</span> vendido
           </dd>
         </div>
         <div>

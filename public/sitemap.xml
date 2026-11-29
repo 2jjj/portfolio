@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.pedrosakamoto.site</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -24,4 +24,21 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/kamikaze-bot</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/importflow</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/startanewday</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/arquivo-pokemon</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/colheita-estelar</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/treino-seguro-60</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/fintrack</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/detoxdigital</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/goprices</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/reconkit</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/badgesplus</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/gastos-crud-spring-http-docker</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/cron-help</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/prism</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/pomodoro-foco</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/quicknotes-cli</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.pedrosakamoto.site/projetos/gastos-cli</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>

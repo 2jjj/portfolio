@@ -395,7 +395,7 @@ export const FEATURED_PROJECTS: Project[] = [
   },
   {
     id: 9111,
-    slug: "gastos-crud-spring",
+    slug: "gastos-crud-spring-http-docker",
     title: "gastos-crud-spring",
     category: "Back-End",
     description:
@@ -596,6 +596,48 @@ export const FEATURED_PROJECTS: Project[] = [
     order_index: 15,
     created_at: "2026-11-15T00:00:00.000Z",
     updated_at: "2026-11-15T00:00:00.000Z",
+  },
+  {
+    id: 9117,
+    slug: "colheita-estelar",
+    title: "Colheita Estelar",
+    category: "Jogo",
+    description:
+      "Simulador de fazenda que fiz sozinho e publiquei no Roblox: plantar, crescer, colher e vender, com clima que muta a colheita e loja igual em todos os servidores.",
+    summary:
+      "Jogo inteiro escrito em código, com Rojo e Luau, sem asset externo. O loop é plantar, esperar, colher e vender; em cima dele vêm clima com mutação, ovos de ajudante, renascimento e, nas versões 1.1 e 1.2, compras dentro do jogo com o mesmo cuidado de um checkout: cada compra entregue uma vez só.",
+    contextLabel: "Projeto solo",
+    context:
+      "Jogo que fiz sozinho e está publicado no Roblox. O repositório é privado, então o case mostra os sistemas e as decisões; dá para jogar pelo link.",
+    problem:
+      "Jogo de fazenda no Roblox vive de retenção: a pessoa precisa de motivo para voltar amanhã, e o servidor não pode perder progresso nem entregar compra duas vezes. Ao mesmo tempo, item aleatório pago tem regra de plataforma e não pode aparecer para quem não pode comprar.",
+    architecture:
+      "Projeto em Luau versionado com Rojo, sem nada montado à mão no Studio. Servidor dono do estado: ciclo plantar, crescer, colher e vender; eventos de clima no servidor inteiro que aplicam mutações de x2 a x50; loja que reabastece a cada 5 minutos com o mesmo estoque em todos os servidores; ovos de ajudante com a chance de cada um exibida; crescimento offline, prêmio diário, missões e renascimento. Progresso no DataStore com session locking e autosave. Nas versões 1.1 e 1.2 entraram Developer Products via MarketplaceService, oferta contextual com limite anti-spam, evento semanal ao vivo (Hora Estelar), passe de temporada de 28 dias com trilha grátis e premium, presente entre jogadores e um índice de coleção com bônus permanente. Arte de divulgação feita no Blender.",
+    decisions:
+      "ProcessReceipt idempotente: o ID da compra é gravado antes de entregar o item, então reenvio do Roblox não duplica nada. Itens aleatórios pagos passam pelo PolicyService antes de aparecer. Presente vai para um DataStore separado, para quem recebe ganhar mesmo estando offline. Loja com o mesmo estoque em todos os servidores, para semente rara valer igual para todo mundo e ninguém pular de servidor caçando reabastecimento. Chance de ovo sempre visível. E oferta com limite de frequência, porque oferta que aparece toda hora vira motivo para sair do jogo.",
+    results:
+      "Jogo publicado e jogável no Roblox, com loop completo, clima, loja sincronizada, ajudantes, renascimento, prêmios diários e, nas atualizações 1.1 e 1.2, monetização com compra idempotente, evento semanal, passe de temporada, presentes e coleção.",
+    role: "Desenvolvimento solo (código, sistemas e arte de divulgação)",
+    timeline: "2026",
+    metrics: [
+      { label: "Mutações", value: "x2 a x50" },
+      { label: "Loja", value: "5 min" },
+      { label: "Temporada", value: "28 dias" },
+      { label: "Assets externos", value: "0" },
+    ],
+    tags: ["Luau", "Rojo", "Roblox", "DataStore", "MarketplaceService", "Blender"],
+    image: "/projetos/colheita-estelar/thumb_1_titulo.jpg",
+    gallery: [
+      "/projetos/colheita-estelar/thumb_2_mutacoes.jpg",
+      "/projetos/colheita-estelar/thumb_3_gigantes.jpg",
+      "/projetos/colheita-estelar/icone.jpg",
+    ],
+    github: "",
+    live: "https://www.roblox.com/games/75121239006552",
+    featured: 1,
+    order_index: 16,
+    created_at: "2026-11-29T00:00:00.000Z",
+    updated_at: "2026-11-29T00:00:00.000Z",
   },
 ];
 

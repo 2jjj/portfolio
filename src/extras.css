@@ -802,3 +802,123 @@
     white-space: nowrap;
   }
 }
+
+/* ---------------------------------------------------------------
+   Case study: ritmo de pagina impressa
+   --------------------------------------------------------------- */
+
+/* Contexto (vendido, solo, codigo fechado) como nota de rodape entre
+   fios, sem borda colorida a esquerda e sem segundo acento ambar. */
+.case-context {
+  padding: 0.9rem 0;
+  border-left: 0;
+  border-top: 1px solid var(--border-hover);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+}
+
+.case-context-label {
+  color: var(--accent);
+  letter-spacing: 0.16em;
+}
+
+/* Placar do case como lista de definicao (dt/dd): mesmo visual do
+   antigo span/strong de index.css */
+.case-metric dt {
+  display: block;
+  margin: 0 0 0.4rem;
+  color: var(--text2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.case-metric dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Numeros alinhados em coluna, como em tabela de jornal */
+.case-metric dd,
+.case-hero-meta-right,
+.idx-num,
+.idx-year,
+.tile-index,
+.hero-strip dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.case-section p {
+  max-width: 68ch;
+}
+
+.case-gallery img {
+  height: auto;
+}
+
+/* Proximo passo do funil: GitHub, curriculo, contato */
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem 2rem;
+}
+
+.case-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.8rem;
+}
+
+.case-next-link {
+  position: relative;
+  padding-bottom: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Sublinhado de 2px que abre do centro (DESIGN.md) */
+.case-next-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0.25);
+  transform-origin: 50% 50%;
+  transition: transform 0.3s var(--ease);
+}
+
+.case-next-link:hover::after,
+.case-next-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------------------------------------------------------------
+   Movimento reduzido: rede de seguranca global
+   Cobre o que ficou sem regra propria (pulso do e-mail no nav,
+   ken burns das capas, marquees, wipe de pagina).
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

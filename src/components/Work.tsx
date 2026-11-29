@@ -46,7 +46,10 @@ const SIX: string[] = [
  * merece: pequenos o bastante para harmonia, grandes o bastante para chamar.
  */
 const Work = () => {
-  const featured = SIX.map((slug) => SHEET_RUNS.find((run) => run.slug === slug)!).filter(Boolean);
+  const featured = SIX.flatMap((slug) => {
+    const run = SHEET_RUNS.find((item) => item.slug === slug);
+    return run ? [run] : [];
+  });
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -82,7 +85,7 @@ const Work = () => {
           <p>
             Os seis que eu levaria para uma entrevista — SaaS, bot vendido
             para a Kamikaze, controle financeiro e um CLI de recon para bug
-            bounty. Todos em produção, com código e números.
+            bounty. Todos rodaram de verdade, com decisões e números no case.
           </p>
         </div>
 

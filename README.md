@@ -1,4 +1,4 @@
-﻿# Pedro Sakamoto — Portfólio
+# Pedro Sakamoto — Portfólio
 
 ![CI](https://img.shields.io/github/actions/workflow/status/2jjj/portfolio/ci.yml?branch=main&label=CI)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript)
@@ -8,7 +8,7 @@
 
 Portfólio de dev back-end que também é um sistema: conteúdo dinâmico servido por uma API Express + PostgreSQL, painel administrativo próprio e currículo versionado com auditoria ATS. Os dados que chegam até aqui por baixo dos panos — currículo em PDF, dados em JSON — entram por um sync local do StartANewDay, sem nenhuma interface de integração no site.
 
-O site é o projeto. Os cases são sistemas que rodaram de verdade — bot vendido para uma loja, SaaS com checkout, bot de Discord, extensão de Chrome. Cada um tem screenshot, decisões e o que eu faria diferente.
+O site é o projeto. Os cases são sistemas que rodaram de verdade — bot vendido para uma loja, SaaS com checkout, bot de Discord, extensão de Chrome, jogo publicado no Roblox. Cada um tem screenshot, decisões e o que eu faria diferente.
 
 **Produção:** [www.pedrosakamoto.site](https://www.pedrosakamoto.site)
 
@@ -21,6 +21,8 @@ O site é o projeto. Os cases são sistemas que rodaram de verdade — bot vendi
 | <img src="public/projetos/kamikaze/catalogo.png" width="420" alt="Catálogo do Kamikaze Bot"> | <img src="public/projetos/fintrack/dashboard.png" width="420" alt="Dashboard do FinTrack"> |
 | **GoPrices** | **Arquivo (Pokémon)** |
 | <img src="public/projetos/goprices/discord.png" width="420" alt="GoPrices no Discord"> | <img src="public/projetos/arquivo/acervo.jpg" width="420" alt="Acervo de cartas do Arquivo"> |
+| **Colheita Estelar (Roblox)** | **Colheita Estelar — mutações** |
+| <img src="public/projetos/colheita-estelar/thumb_1_titulo.jpg" width="420" alt="Tela de título do Colheita Estelar"> | <img src="public/projetos/colheita-estelar/thumb_2_mutacoes.jpg" width="420" alt="Frutos com mutação de clima no Colheita Estelar"> |
 
 ---
 
@@ -31,6 +33,7 @@ O site é o projeto. Os cases são sistemas que rodaram de verdade — bot vendi
 | `/` | Home: hero, sobre, stack, projetos, open source, contato |
 | `/projetos/:slug` | Case study com arquitetura, decisões, resultados e galeria |
 | `/curriculo` | Currículo público (PT) — `?lang=en` para a versão em inglês |
+| `/servicos` | Serviços para freela, com preço fechado e FAQ |
 | `/arquitetura` | Diagrama e trade-offs da stack |
 | `/admin` | Painel: projetos, skills, conteúdo, carreira e currículo |
 
@@ -67,7 +70,7 @@ portfolio/
 │   ├── routes/              # projects, site, skills, auth, maintenance
 │   ├── middleware/          # Auth e validação
 │   └── db.js                # Pool e schema
-├── migrations/              # 001 → 007, idempotentes
+├── migrations/              # 001 → 010, idempotentes
 ├── api/                     # Entry point das serverless functions
 └── public/
     ├── curriculo/           # PDFs PT/EN
@@ -113,6 +116,7 @@ A única integração deste lado é um sync de arquivos estáticos para `public/
 | [GoPrices](https://www.pedrosakamoto.site/projetos/goprices) | Bot de Discord em Go que acompanha preço, guarda histórico, desenha gráfico e alerta quando cai. | Go, discordgo, colly, SQLite |
 | [badgesPlus](https://www.pedrosakamoto.site/projetos/badgesplus) | Plugin Vencord que mostra a badge do perfil no chat e na lista de membros, com busca por badge. | TypeScript, React, Vencord |
 | [Treino Seguro 60+](https://www.pedrosakamoto.site/projetos/treino-seguro-60) | Produto digital para 60+: ebook, página de venda, marca, criativos e campanha no Meta Ads. | HTML, CSS, Design, Copy, Cakto |
+| [Colheita Estelar](https://www.pedrosakamoto.site/projetos/colheita-estelar) | **Projeto solo**, publicado no [Roblox](https://www.roblox.com/games/75121239006552): simulador de fazenda com clima que muta a colheita (x2 a x50), loja igual em todos os servidores, compras com `ProcessReceipt` idempotente, passe de temporada e presentes offline. Repositório privado. | Luau, Rojo, DataStore, MarketplaceService, Blender |
 
 ---
 

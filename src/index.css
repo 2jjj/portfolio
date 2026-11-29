@@ -12,7 +12,7 @@
   --orange: #f54900;
   --text: #eae6dd;
   --text2: #a8a49a;
-  --text3: #75716a;
+  --text3: #8a857c;
   --border: rgba(234, 230, 221, 0.08);
   --border-hover: rgba(234, 230, 221, 0.16);
   --transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
@@ -54,7 +54,7 @@
   --orange: #c2410c;
   --text: #201c18;
   --text2: #5f5950;
-  --text3: #8d867b;
+  --text3: #6b655b;
   --border: rgba(32, 28, 24, 0.09);
   --border-hover: rgba(32, 28, 24, 0.18);
   --card: 40 20% 93%;
@@ -235,11 +235,9 @@ a, button {
   transition: var(--transition);
 }
 
+/* Sem texto em gradiente (DESIGN.md: ban list): o acento entra como cor chapada */
 .navbar-brand:hover {
-  background: linear-gradient(135deg, var(--cyan), var(--violet));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--cyan);
 }
 
 .nav-links {

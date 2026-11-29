@@ -24,7 +24,25 @@ const ProjectDetail = () => {
       : "Projeto não encontrado | Pedro Sakamoto";
   }, [project]);
 
-  if (isLoading) {
+  // Descrição e canonical por case: o index.html só conhece a home.
+  useEffect(() => {
+    if (!project) return;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const previousDescription = description?.content;
+    const previousCanonical = canonical?.href;
+    if (description) description.content = project.description;
+    if (canonical) {
+      canonical.href = `https://www.pedrosakamoto.site/projetos/${project.slug || project.id}`;
+    }
+    return () => {
+      if (description && previousDescription !== undefined) description.content = previousDescription;
+      if (canonical && previousCanonical !== undefined) canonical.href = previousCanonical;
+    };
+  }, [project]);
+
+  // Cases fixos (featured.ts) já estão no bundle: não esperam a API.
+  if (isLoading && !project) {
     return (
       <main className="case-page">
         <div className="section-inner">
@@ -140,7 +158,8 @@ const ProjectDetail = () => {
                     rel="noreferrer"
                     className="btn btn-primary"
                   >
-                    <ArrowUpRight size={18} /> Ver demo
+                    <ArrowUpRight size={18} />{" "}
+                    {project.live.includes("roblox.com") ? "Jogar no Roblox" : "Ver demo"}
                   </a>
                 )}
               </div>
@@ -183,6 +202,18 @@ const ProjectDetail = () => {
             </div>
           )}
 
+          {/* Números logo depois da capa: quem passa rápido lê o placar primeiro */}
+          {metrics.length > 0 && (
+            <dl className="case-metrics">
+              {metrics.map((metric) => (
+                <div key={metric.label} className="case-metric">
+                  <dt>{metric.label}</dt>
+                  <dd>{metric.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
           {project.video && (
             <div className="case-video-wrapper">
               <video
@@ -198,24 +229,14 @@ const ProjectDetail = () => {
 
           {project.gallery && project.gallery.length > 0 && (
             <div className="case-gallery">
-              {project.gallery.map((image) => (
+              {project.gallery.map((image, index) => (
                 <img
                   key={image}
                   src={image}
-                  alt={`Tela do projeto ${project.title}`}
+                  alt={`Imagem ${index + 1} de ${project.gallery?.length ?? 1} do projeto ${project.title}`}
                   loading="lazy"
                   decoding="async"
                 />
-              ))}
-            </div>
-          )}
-          {metrics.length > 0 && (
-            <div className="case-metrics">
-              {metrics.map((metric) => (
-                <div key={metric.label} className="case-metric">
-                  <span>{metric.label}</span>
-                  <strong>{metric.value}</strong>
-                </div>
               ))}
             </div>
           )}
@@ -246,6 +267,27 @@ const ProjectDetail = () => {
             <Link to="/#projects" className="case-back">
               <ArrowLeft size={16} /> Ver todos os projetos
             </Link>
+            <nav className="case-next" aria-label="Próximos passos">
+              <a
+                href="https://github.com/2jjj"
+                target="_blank"
+                rel="noreferrer"
+                className="case-next-link"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="/curriculo/curriculo-pedro-sakamoto.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="case-next-link"
+              >
+                Currículo PDF ↗
+              </a>
+              <Link to="/#contact" className="case-next-link">
+                Falar comigo →
+              </Link>
+            </nav>
           </div>
         </div>
       </main>

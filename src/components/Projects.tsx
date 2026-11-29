@@ -13,6 +13,7 @@ const GROUPS: { label: string; rows: Row[] }[] = [
       { slug: "importflow", line: "SaaS de importação com checkout Pix e boleto", stack: "React · Supabase · Pix" },
       { slug: "startanewday", line: "Automação de busca de vagas que roda na minha máquina", stack: "Node · Playwright · IA" },
       { slug: "arquivo-pokemon", line: "Loja da minha coleção de cartas, com preço comparado à Liga", stack: "Node · Playwright · Vercel" },
+      { slug: "colheita-estelar", line: "Jogo de fazenda publicado no Roblox, com compras idempotentes", stack: "Luau · Rojo · Roblox" },
       { slug: "treino-seguro-60", line: "Produto digital completo: página de venda, criativos e checkout", stack: "HTML · CSS · Meta Ads" },
     ],
   },
@@ -162,8 +163,9 @@ const Projects = () => {
         <div className="band-head reveal">
           <h2>Trabalhos</h2>
           <p>
-            Quinze projetos principais — de produto vendido a ferramenta de bug
-            bounty. Nenhum rascunho: todos rodaram de verdade.
+            Dezesseis projetos principais — de produto vendido a jogo publicado
+            no Roblox e ferramenta de bug bounty. Nenhum rascunho: todos
+            rodaram de verdade.
           </p>
         </div>
 
