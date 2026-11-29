@@ -658,3 +658,147 @@
 .footer-top-link {
   white-space: nowrap;
 }
+
+/* ---------------------------------------------------------------
+   Trabalhos: grupos, linha de descricao e stack
+   --------------------------------------------------------------- */
+
+.idx-group {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: clamp(2.2rem, 4vw, 3.2rem) 0 0.9rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--field-1-ink) 55%, transparent);
+}
+
+.idx-group:first-child {
+  margin-top: 0;
+}
+
+.idx-group .num {
+  color: var(--accent);
+}
+
+/* o primeiro row depois de um grupo nao precisa de outra linha por cima */
+.idx-group + .idx-row {
+  border-top-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.idx-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.idx-line {
+  font-size: clamp(0.82rem, 0.9vw, 0.95rem);
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: color-mix(in srgb, var(--field-1-ink) 55%, transparent);
+  transition: color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.idx-row:hover .idx-line,
+.idx-row.is-active .idx-line {
+  color: color-mix(in srgb, var(--field-1-ink) 78%, transparent);
+  transform: translateX(6px);
+}
+
+.idx-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .idx-line {
+    font-size: 0.8rem;
+  }
+
+  .idx-row {
+    align-items: start;
+  }
+
+  .idx-num,
+  .idx-year {
+    padding-top: 0.3em;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Hero: status de disponibilidade
+   --------------------------------------------------------------- */
+
+.hero-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.8rem 0.42rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 999px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.hero-status-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: hero-status-pulse 2.4s var(--ease) infinite;
+}
+
+@keyframes hero-status-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(2.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-status-dot::after { animation: none; }
+}
+
+.hero-eyebrow-sep {
+  color: var(--muted-2);
+}
+
+@media (max-width: 560px) {
+  .hero-eyebrow-sep {
+    display: none;
+  }
+
+  .hero-eyebrow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-eyebrow {
+    max-width: none;
+  }
+
+  .hero-status {
+    white-space: nowrap;
+  }
+}

@@ -77,7 +77,7 @@ export const SHEET_RUNS: SheetRun[] = [
   },
   {
     slug: "detoxdigital",
-    title: "Detoxdigital",
+    title: "Detox Digital",
     note: "Um sistema que combina um backend em Spring Boot com uma extenso Chrome pra monitorar quanto tempo voc gasta em sites distrativos e te avisar quando",
     meta: "Java · GitHub",
     year: "2026",
@@ -109,7 +109,7 @@ export const SHEET_RUNS: SheetRun[] = [
   },
   {
     slug: "gastos-crud-spring-http-docker",
-    title: "Gastos Crud Spring Http Docker",
+    title: "Gastos API",
     note: "Java 21 HTTP CRUD for expenses with JSON persistence, tests, and Docker + Swagger example.",
     meta: "Java · GitHub",
     year: "2026",
@@ -125,7 +125,7 @@ export const SHEET_RUNS: SheetRun[] = [
   },
   {
     slug: "goprices",
-    title: "Goprices",
+    title: "GoPrices",
     note: "bot monitorador de precos usando golang no discord",
     meta: "Go · GitHub",
     year: "2026",
@@ -237,7 +237,7 @@ export const SHEET_RUNS: SheetRun[] = [
   },
   {
     slug: "treino-seguro-60",
-    title: "Treino Seguro 60",
+    title: "Treino Seguro 60+",
     note: "Pagina de vendas - Treino Seguro 60+",
     meta: "HTML · GitHub",
     year: "2026",

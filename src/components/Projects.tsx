@@ -1,27 +1,45 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { SHEET_RUNS } from "@/lib/sheet";
 
-const MAIN = [
-  "kamikaze-bot",
-  "importflow",
-  "startanewday",
-  "arquivo-pokemon",
-  "fintrack",
-  "detoxdigital",
-  "goprices",
-  "badgesplus",
-  "reconkit",
-  "prism",
-  "cron-help",
-  "gofetch",
-  "gastos-crud-spring-http-docker",
-  "pomodoro-foco",
-  "treino-seguro-60",
+type Row = { slug: string; line: string; stack: string };
+
+/** Produtos com cliente ou venda real primeiro; depois o open source. */
+const GROUPS: { label: string; rows: Row[] }[] = [
+  {
+    label: "Produtos e clientes",
+    rows: [
+      { slug: "kamikaze-bot", line: "Bot de vendas no WhatsApp, vendido para a Kamikaze Sports", stack: "Node · WhatsApp · SQLite" },
+      { slug: "importflow", line: "SaaS de importação com checkout Pix e boleto", stack: "React · Supabase · Pix" },
+      { slug: "startanewday", line: "Automação de busca de vagas que roda na minha máquina", stack: "Node · Playwright · IA" },
+      { slug: "arquivo-pokemon", line: "Loja da minha coleção de cartas, com preço comparado à Liga", stack: "Node · Playwright · Vercel" },
+      { slug: "treino-seguro-60", line: "Produto digital completo: página de venda, criativos e checkout", stack: "HTML · CSS · Meta Ads" },
+    ],
+  },
+  {
+    label: "Open source",
+    rows: [
+      { slug: "fintrack", line: "Finanças pessoais: OCR do extrato e categorização com IA", stack: "Spring · Next.js · Postgres" },
+      { slug: "detoxdigital", line: "Extensão Chrome + API que limita o tempo em sites que distraem", stack: "Spring · Chrome MV3" },
+      { slug: "goprices", line: "Bot de Discord que vigia preço e avisa quando baixa", stack: "Go · Discord · SQLite" },
+      { slug: "reconkit", line: "Recon para bug bounty num comando: subdomínios, portas, headers", stack: "Python · CLI" },
+      { slug: "badgesplus", line: "Plugin do Vencord: badges no chat e busca de membros por badge", stack: "TypeScript · React" },
+      { slug: "gastos-crud-spring-http-docker", line: "CRUD HTTP em Java 21 puro, sem framework, com testes e Docker", stack: "Java · Docker · Swagger" },
+      { slug: "cron-help", line: "Traduz expressões cron para português — publicado no npm", stack: "Node · CLI · npm" },
+      { slug: "gofetch", line: "Cliente HTTP com retry, backoff e rate limit, só stdlib", stack: "Go · biblioteca" },
+      { slug: "prism", line: "Extrai a paleta de uma imagem e exporta como tokens CSS/Tailwind", stack: "Python · CLI" },
+      { slug: "pomodoro-foco", line: "Timer pomodoro que guarda as sessões no navegador", stack: "React · TypeScript" },
+    ],
+  },
 ];
 
-const runs = MAIN.map((slug) => SHEET_RUNS.find((run) => run.slug === slug)).filter(
-  (run): run is (typeof SHEET_RUNS)[number] => Boolean(run)
+type ListedRun = (typeof SHEET_RUNS)[number] & Row & { group: string };
+
+const runs: ListedRun[] = GROUPS.flatMap((group) =>
+  group.rows.flatMap((row) => {
+    const run = SHEET_RUNS.find((item) => item.slug === row.slug);
+    return run ? [{ ...run, ...row, group: group.label }] : [];
+  })
 );
 
 /**
@@ -152,8 +170,16 @@ const Projects = () => {
         <div className="idx-split">
           <div className="idx-list" role="list">
           {runs.map((run, i) => (
+            <Fragment key={run.slug}>
+            {(i === 0 || runs[i - 1].group !== run.group) && (
+              <p className="idx-group" role="presentation">
+                <span>{run.group}</span>
+                <span className="num">
+                  {runs.filter((item) => item.group === run.group).length}
+                </span>
+              </p>
+            )}
             <Link
-              key={run.slug}
               to={`/projetos/${run.slug}`}
               className={`idx-row ${active === i ? "is-active" : ""} ${reveal ? "is-in" : ""}`}
               role="listitem"
@@ -162,13 +188,17 @@ const Projects = () => {
               onFocus={() => setActive(i)}
             >
               <span className="idx-num num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="idx-title">{run.title}</span>
-              <span className="idx-meta">{run.meta}</span>
+              <span className="idx-main">
+                <span className="idx-title">{run.title}</span>
+                <span className="idx-line">{run.line}</span>
+              </span>
+              <span className="idx-meta">{run.stack}</span>
               <span className="idx-year num">{run.year}</span>
               <span className="idx-go" aria-hidden="true">
                 &#8599;
               </span>
             </Link>
+            </Fragment>
           ))}
           </div>
 
@@ -193,7 +223,7 @@ const Projects = () => {
                   />
                   <figcaption>
                     <span>{run.title}</span>
-                    <span>{run.meta}</span>
+                    <span>{run.stack}</span>
                   </figcaption>
                 </figure>
               ))}
