@@ -17,13 +17,13 @@ import GitHubImportModal from "@/components/GitHubImportModal";
 const categories = ["Back-End", "Front-End", "Full Stack", "DevOps", "Mobile", "Outro"] as const;
 
 const projectSchema = z.object({
-  title: z.string().min(1, "Titulo e obrigatorio").max(80, "Maximo 80 caracteres"),
-  description: z.string().max(500, "Maximo 500 caracteres").optional().default(""),
+  title: z.string().min(1, "Título é obrigatório").max(80, "Máximo 80 caracteres"),
+  description: z.string().max(500, "Máximo 500 caracteres").optional().default(""),
   category: z.enum(categories),
   tags: z.string().optional().default(""),
-  image: z.string().url("URL invalida").optional().or(z.literal("")).default(""),
-  github: z.string().url("URL invalida").optional().or(z.literal("")).default(""),
-  live: z.string().url("URL invalida").optional().or(z.literal("")).default(""),
+  image: z.string().url("URL inválida").optional().or(z.literal("")).default(""),
+  github: z.string().url("URL inválida").optional().or(z.literal("")).default(""),
+  live: z.string().url("URL inválida").optional().or(z.literal("")).default(""),
   featured: z.boolean().default(false),
   slug: z.string().max(80).optional().default(""),
   summary: z.string().max(500).optional().default(""),

@@ -10,8 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 
 const aboutSchema = z.object({
-  about_text: z.string().max(2000, "Maximo 2000 caracteres").optional().default(""),
-  about_secondary: z.string().max(2000, "Maximo 2000 caracteres").optional().default(""),
+  about_text: z.string().max(2000, "Máximo 2000 caracteres").optional().default(""),
+  about_secondary: z.string().max(2000, "Máximo 2000 caracteres").optional().default(""),
 });
 
 type AboutFormData = z.output<typeof aboutSchema>;
