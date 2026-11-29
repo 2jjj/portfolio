@@ -35,7 +35,7 @@
   --grid-line: rgba(234, 230, 221, 0.045);
 
   --gutter: clamp(16px, 3vw, 32px);
-  --band: clamp(120px, 12vw, 200px);
+  --band: clamp(96px, 9vw, 148px);
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur: 0.55s;

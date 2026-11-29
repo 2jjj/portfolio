@@ -636,3 +636,25 @@
     padding-left: 0;
   }
 }
+
+/* ---------------------------------------------------------------
+   Polimento
+   --------------------------------------------------------------- */
+
+/* Linha ativa do indice nao desloca a linha inteira: so o titulo anda
+   (ja feito em projects-motion.css). Evita estourar a coluna e cortar o
+   ano no celular. */
+.idx-row.is-in:hover,
+.idx-row.is-in.is-active {
+  transform: none;
+}
+
+.idx-row:hover .idx-num,
+.idx-row.is-active .idx-num {
+  color: var(--accent);
+}
+
+/* "Voltar ao topo ↑" nao quebra a seta para a linha de baixo */
+.footer-top-link {
+  white-space: nowrap;
+}
