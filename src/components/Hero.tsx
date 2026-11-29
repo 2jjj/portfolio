@@ -9,8 +9,10 @@ import { useMagnetic } from "@/lib/use-motion";
 const Hero = () => {
   const { data: siteData } = useSiteInfo();
   const ctaPrimaryRef = useRef<HTMLAnchorElement | null>(null);
+  const ctaCvRef = useRef<HTMLAnchorElement | null>(null);
   const ctaMailRef = useRef<HTMLAnchorElement | null>(null);
   useMagnetic(ctaPrimaryRef, 0.28);
+  useMagnetic(ctaCvRef, 0.28);
   useMagnetic(ctaMailRef, 0.28);
 
   const availability = siteData?.availability || "Seg a sex, 13h às 19h · e à noite quando precisa";
@@ -28,7 +30,12 @@ const Hero = () => {
     <section id="home" className="hero-minimal" aria-label="Apresentação">
       <div className="hero-minimal-inner">
           <p className="hero-eyebrow">
-            Desenvolvedor full stack — {location}
+            <span className="hero-status">
+              <span className="hero-status-dot" aria-hidden="true" />
+              Aberto a estágio, júnior e freela
+            </span>
+            <span className="hero-eyebrow-sep" aria-hidden="true">/</span>
+            <span>Full stack — {location}</span>
           </p>
 
           <h1 className="hero-name" aria-label="Pedro Sakamoto">
@@ -70,6 +77,15 @@ const Hero = () => {
               Ver trabalhos ↓
             </a>
             <a
+              ref={ctaCvRef}
+              href="/curriculo/curriculo-pedro-sakamoto.pdf"
+              className="hero-text-link hero-magnet"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Currículo PDF ↗
+            </a>
+            <a
               ref={ctaMailRef}
               href={`mailto:${email}`}
               className="hero-text-link hero-text-link-muted hero-magnet"
@@ -79,30 +95,32 @@ const Hero = () => {
           </div>
         </div>
 
-      <dl className="hero-strip hero-strip-minimal" aria-hidden="true">
+      <dl className="hero-strip hero-strip-minimal">
         <div>
-          <dt>Atua</dt>
-          <dd>Sites · bots · APIs · SaaS</dd>
+          <dt>Em produção</dt>
+          <dd>Kamikaze Bot — vendido, 63 testes</dd>
         </div>
         <div>
-          <dt>Base</dt>
-          <dd>Ribeirão Preto, SP — remoto</dd>
+          <dt>Projetos</dt>
+          <dd>
+            <span className="num">15</span> publicados · <span className="num">1</span> vendido
+          </dd>
         </div>
         <div>
-          <dt>Estuda</dt>
-          <dd>Eng. da Computação · Unaerp</dd>
+          <dt>Stack</dt>
+          <dd>React · Node · Java/Spring · Go · Postgres</dd>
         </div>
         <div>
           <dt>Atende</dt>
           <dd>{availability}</dd>
         </div>
         <div>
-          <dt>Stack</dt>
-          <dd>React · Node · Postgres · Go · Java</dd>
+          <dt>Base</dt>
+          <dd>{location} — remoto</dd>
         </div>
         <div>
-          <dt>Ciber</dt>
-          <dd>reconkit · recon p/ bug bounty</dd>
+          <dt>Estuda</dt>
+          <dd>Eng. da Computação · Unaerp</dd>
         </div>
       </dl>
     </section>
