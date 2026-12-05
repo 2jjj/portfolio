@@ -59,14 +59,15 @@ const About = () => {
 
             <div>
               <p className="about-copy">
-                Full stack em Ribeirão Preto. Faço SaaS do zero ao go-live: banco,
-                API, cobrança Pix e painel. Gosto de entender o problema antes
-                da primeira linha.
+                Desenvolvo produtos full stack em Ribeirão Preto: do banco e da
+                API ao painel e ao go-live. Antes de escrever código, entendo o
+                problema e o que precisa funcionar.
               </p>
               <p className="about-copy">
-                Fora do dia a dia, crio ferramentas de recon (reconkit, em Python)
-                e automações que resolvem o meu trabalho. Se você precisa de
-                site, bot ou API, os serviços e o preço estão na página de serviços.
+                Também crio ferramentas de reconhecimento para bug bounty — como
+                o reconkit, em Python — e automações que tiram tarefas repetitivas
+                do caminho. Precisa de um site, bot ou API? Veja os serviços e os
+                valores.
               </p>
             </div>
           </div>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import type { CSSProperties } from "react";
 import { SHEET_RUNS, type SheetRun } from "@/lib/sheet";
+import ProjectImage from "@/components/ProjectImage";
 
 type Props = { run: SheetRun; index: number };
 
@@ -15,13 +16,12 @@ const Tile = ({ run, index }: Props) => {
       style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
       aria-label={`${run.title} — abrir o caso completo`}
     >
-      <span className="tile-index num">{String(index + 1).padStart(2, "0")}</span>
       <div className="tile-frame">
-        <img
-          src={run.frames[0]}
+        <ProjectImage
+          src={run.cover ?? run.frames[0]}
+          fallbacks={run.cover ? run.frames : run.frames.slice(1)}
           alt={`Capa de ${run.title}`}
-          loading="lazy"
-          decoding="async"
+          loading={index < 2 ? "eager" : "lazy"}
         />
       </div>
       <p className="tile-meta">
@@ -80,9 +80,8 @@ const Work = () => {
         <div className="band-head reveal">
           <h2>Em destaque</h2>
           <p>
-            Os seis que eu levaria para uma entrevista — SaaS, bot vendido
-            para a Kamikaze, controle financeiro e um CLI de recon para bug
-            bounty. Todos em produção, com código e números.
+            Seis projetos de produto, automação e segurança. Abra um case para
+            ver a interface, as decisões e o resultado.
           </p>
         </div>
 

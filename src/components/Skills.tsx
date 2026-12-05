@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSkills } from "@/hooks/use-public-api";
 
-const DURATION = 1100;
+const DURATION = 950;
 
 /** Relogio unico: 0 -> 1 depois que a secao entra na tela. */
 function useProgress(active: boolean, reduced: boolean) {
@@ -15,11 +15,15 @@ function useProgress(active: boolean, reduced: boolean) {
     }
     let raf = 0;
     const start = performance.now();
+    let lastUpdate = 0;
     const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / DURATION);
-      setProgress(ease(t));
+      if (now - lastUpdate >= 32 || t === 1) {
+        setProgress(ease(t));
+        lastUpdate = now;
+      }
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -76,7 +80,7 @@ const Skills = () => {
         <p className="band-kicker"><span className="num">02</span>Stack</p>
         <div className="band-head reveal">
           <h2>Stack</h2>
-          <p>O que uso para construir APIs, modelar dados e colocar sistema em produção.</p>
+          <p>Ferramentas que uso no dia a dia, da interface à infraestrutura.</p>
         </div>
 
         <div className={`skill-rows ${visible ? "is-visible" : ""}`}>

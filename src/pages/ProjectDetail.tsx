@@ -9,7 +9,9 @@ import {
   User,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import ProjectImage from "@/components/ProjectImage";
 import { useProjects } from "@/hooks/use-public-api";
+import { SHEET_RUNS } from "@/lib/sheet";
 
 const ProjectDetail = () => {
   const { slug } = useParams();
@@ -70,6 +72,8 @@ const ProjectDetail = () => {
 
   const metrics = project.metrics || [];
   const stack = project.tags || [];
+  const sheetRun = SHEET_RUNS.find((run) => run.slug === project.slug);
+  const sheetImages = sheetRun ? [sheetRun.cover, ...sheetRun.frames].filter((image): image is string => Boolean(image)) : [];
   const showCover =
     Boolean(project.image) &&
     project.image !== "/placeholder.svg" &&
@@ -167,12 +171,12 @@ const ProjectDetail = () => {
 
           {showCover ? (
             <div className="case-cover-wrapper">
-              <img
+              <ProjectImage
                 src={project.image}
+                fallbacks={sheetImages}
                 alt={`Capa do projeto ${project.title}`}
                 className="case-cover"
                 loading="eager"
-                decoding="async"
               />
             </div>
           ) : (
@@ -199,12 +203,12 @@ const ProjectDetail = () => {
           {project.gallery && project.gallery.length > 0 && (
             <div className="case-gallery">
               {project.gallery.map((image) => (
-                <img
+                <ProjectImage
                   key={image}
                   src={image}
+                  fallbacks={[project.image, ...sheetImages]}
                   alt={`Tela do projeto ${project.title}`}
                   loading="lazy"
-                  decoding="async"
                 />
               ))}
             </div>

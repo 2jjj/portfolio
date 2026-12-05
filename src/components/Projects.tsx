@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { SHEET_RUNS } from "@/lib/sheet";
+import ProjectImage from "@/components/ProjectImage";
 
 type Row = { slug: string; line: string; stack: string };
 
@@ -77,14 +78,14 @@ const Projects = () => {
     return () => io.disconnect();
   }, []);
 
-  // Preload das capas: troca acontece sem flash e sem decodificar na hora.
+  // Mantém apenas a prévia ativa em cache; evita baixar todas as capas de uma vez.
   useEffect(() => {
-    runs.forEach((run) => {
-      const img = new Image();
-      img.decoding = "async";
-      img.src = run.frames[0];
-    });
-  }, []);
+    const source = runs[active]?.cover ?? runs[active]?.frames[0];
+    if (!source) return;
+    const image = new Image();
+    image.decoding = "async";
+    image.src = source;
+  }, [active]);
 
   useEffect(() => {
     activeRef.current = active;
@@ -214,11 +215,11 @@ const Projects = () => {
                   className={`idx-preview-card ${active === i ? "is-active" : ""}`}
                   aria-hidden="true"
                 >
-                  <img
-                    src={run.frames[0]}
+                  <ProjectImage
+                    src={run.cover ?? run.frames[0]}
+                    fallbacks={run.cover ? run.frames : run.frames.slice(1)}
                     alt=""
-                    loading={i < 3 ? "eager" : "lazy"}
-                    decoding="async"
+                    loading={active === i ? "eager" : "lazy"}
                     draggable={false}
                   />
                   <figcaption>

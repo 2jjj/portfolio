@@ -6,5 +6,6 @@ import "./contact-sheet.css";
 import "./challenge.css";
 import "./projects-motion.css";
 import "./extras.css";
+import "./polish.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

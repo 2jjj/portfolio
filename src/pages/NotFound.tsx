@@ -9,16 +9,12 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
-      <div className="max-w-md text-center">
-        <p className="section-label">Erro 404</p>
-        <h1
-          className="mb-4 text-5xl font-extrabold tracking-tight"
-          style={{ fontFamily: "'Syne', sans-serif" }}
-        >
+    <main className="not-found flex min-h-screen items-center justify-center px-6 text-foreground">
+      <div className="not-found-inner text-center">
+        <h1 className="not-found-title">
           Página não encontrada
         </h1>
-        <p className="mb-8 text-muted-foreground">
+        <p className="not-found-copy">
           O endereço <code className="text-primary">{location.pathname}</code> não existe neste
           portfólio.
         </p>
