@@ -6,7 +6,7 @@ import ProjectImage from "@/components/ProjectImage";
 
 type Props = { run: SheetRun; index: number };
 
-/** Case pequeno em grade harmonica de seis colunas. */
+/** Capturas reais dos seis projetos em destaque. */
 const Tile = ({ run, index }: Props) => {
   return (
     <Link
@@ -18,8 +18,8 @@ const Tile = ({ run, index }: Props) => {
     >
       <div className="tile-frame">
         <ProjectImage
-          src={run.cover ?? run.frames[0]}
-          fallbacks={run.cover ? run.frames : run.frames.slice(1)}
+          src={run.frames[0]}
+          fallbacks={run.frames.slice(1)}
           alt={`Capa de ${run.title}`}
           loading={index < 2 ? "eager" : "lazy"}
         />
@@ -42,8 +42,7 @@ const SIX: string[] = [
 ];
 
 /**
- * Em destaque — seis cases em grade armonica, do tamanho que o portfolio
- * merece: pequenos o bastante para harmonia, grandes o bastante para chamar.
+ * Em destaque — seis projetos com capturas das interfaces e ferramentas reais.
  */
 const Work = () => {
   const featured = SIX.map((slug) => SHEET_RUNS.find((run) => run.slug === slug)!).filter(Boolean);

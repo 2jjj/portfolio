@@ -567,7 +567,7 @@ body {
 
 .tile-frame .project-image-fallback {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
 }
 
 .case-cover-wrapper .project-image-fallback {
@@ -583,6 +583,28 @@ body {
   position: absolute;
   inset: 0 0 2.6rem;
   min-height: 0;
+}
+
+@media (max-width: 560px) {
+  .about-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+  }
+
+  .about-fact {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-fact dt,
+  .about-fact dd {
+    margin: 0;
+  }
 }
 
 .tile[data-reveal].is-in .tile-frame img {

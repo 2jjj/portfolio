@@ -80,7 +80,7 @@ const Skills = () => {
         <p className="band-kicker"><span className="num">02</span>Stack</p>
         <div className="band-head reveal">
           <h2>Stack</h2>
-          <p>Ferramentas que uso no dia a dia, da interface à infraestrutura.</p>
+          <p>O que uso para tirar produtos do papel, do front-end ao deploy.</p>
         </div>
 
         <div className={`skill-rows ${visible ? "is-visible" : ""}`}>

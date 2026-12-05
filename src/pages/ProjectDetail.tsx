@@ -73,7 +73,7 @@ const ProjectDetail = () => {
   const metrics = project.metrics || [];
   const stack = project.tags || [];
   const sheetRun = SHEET_RUNS.find((run) => run.slug === project.slug);
-  const sheetImages = sheetRun ? [sheetRun.cover, ...sheetRun.frames].filter((image): image is string => Boolean(image)) : [];
+  const sheetImages = sheetRun?.frames ?? [];
   const showCover =
     Boolean(project.image) &&
     project.image !== "/placeholder.svg" &&

@@ -80,7 +80,7 @@ const Projects = () => {
 
   // Mantém apenas a prévia ativa em cache; evita baixar todas as capas de uma vez.
   useEffect(() => {
-    const source = runs[active]?.cover ?? runs[active]?.frames[0];
+    const source = runs[active]?.frames[0];
     if (!source) return;
     const image = new Image();
     image.decoding = "async";
@@ -216,8 +216,8 @@ const Projects = () => {
                   aria-hidden="true"
                 >
                   <ProjectImage
-                    src={run.cover ?? run.frames[0]}
-                    fallbacks={run.cover ? run.frames : run.frames.slice(1)}
+                    src={run.frames[0]}
+                    fallbacks={run.frames.slice(1)}
                     alt=""
                     loading={active === i ? "eager" : "lazy"}
                     draggable={false}

@@ -918,10 +918,10 @@ p {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    order: 2;
-  }
-  .about-copy {
     order: 1;
+  }
+  .about > div {
+    order: 2;
   }
 }
 
@@ -1983,7 +1983,7 @@ p {
   width: 100%;
   height: calc(100% - 2.6rem);
   object-fit: cover;
-  object-position: center 32%;
+  object-position: center;
 }
 
 .idx-sticky-frame figcaption {

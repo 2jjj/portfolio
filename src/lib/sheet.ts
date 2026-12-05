@@ -5,7 +5,6 @@ export type SheetRun = {
   note: string;
   meta: string;
   year: string;
-  cover?: string;
   frames: string[];
   video?: string;
 };
@@ -17,8 +16,7 @@ export const SHEET_RUNS: SheetRun[] = [
     note: "Vendas pelo WhatsApp para a Kamikaze Sports: catalogo, variacao, pedido e painel. 219 produtos, 568 variacoes, 63 testes.",
     meta: "Full stack · vendido",
     year: "2025",
-    cover: "/projetos/kamikaze/cover.png",
-    frames: ["/projetos/kamikaze/catalogo.png", "/projetos/kamikaze/inbox.png", "/projetos/kamikaze/kanban.png", "/projetos/kamikaze/pedidos.png", "/projetos/kamikaze/cover.png"],
+    frames: ["/projetos/kamikaze/catalogo.png", "/projetos/kamikaze/inbox.png", "/projetos/kamikaze/kanban.png", "/projetos/kamikaze/pedidos.png"],
     video: "/projetos/kamikaze/demo.mp4",
   },
   {
@@ -27,8 +25,7 @@ export const SHEET_RUNS: SheetRun[] = [
     note: "SaaS de importacao com checkout Pix: dois gateways, Pix e boleto, cinco Edge Functions e webhook com HMAC.",
     meta: "SaaS · autorais",
     year: "2025",
-    cover: "/projetos/importflow/cover.png",
-    frames: ["/projetos/importflow/painel.png", "/projetos/importflow/cover.png"],
+    frames: ["/projetos/importflow/painel.png"],
   },
   {
     slug: "startanewday",
@@ -36,8 +33,7 @@ export const SHEET_RUNS: SheetRun[] = [
     note: "Maquina de vagas: coleta, filtro de Brasil e stack junior, proposta em 99Freelas e aviso no Discord. Tudo local.",
     meta: "Automação · em produção",
     year: "2025",
-    cover: "/projetos/startanewday/cover.png",
-    frames: ["/projetos/startanewday/pipeline.png", "/projetos/startanewday/cover.png"],
+    frames: ["/projetos/startanewday/pipeline.png"],
   },
   {
     slug: "arquivo-pokemon",
@@ -93,8 +89,7 @@ export const SHEET_RUNS: SheetRun[] = [
     note: "sistema de gerenciamento de gastos com ia",
     meta: "TypeScript · GitHub",
     year: "2026",
-    cover: "/projetos/fintrack/cover.png",
-    frames: ["/projetos/fintrack/dashboard.png", "/projetos/fintrack/cover.png", "/projetos/fintrack/extrato.png"],
+    frames: ["/projetos/fintrack/dashboard.png", "/projetos/fintrack/extrato.png"],
   },
   {
     slug: "flappy-bird",
@@ -134,8 +129,7 @@ export const SHEET_RUNS: SheetRun[] = [
     note: "bot monitorador de precos usando golang no discord",
     meta: "Go · GitHub",
     year: "2026",
-    cover: "/projetos/goprices/cover.png",
-    frames: ["/projetos/goprices/discord.png", "/projetos/goprices/historico.png", "/projetos/goprices/cover.png"],
+    frames: ["/projetos/goprices/discord.png", "/projetos/goprices/historico.png"],
   },
   {
     slug: "graficos-precos",
