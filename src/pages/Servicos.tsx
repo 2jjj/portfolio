@@ -1,8 +1,39 @@
 import { ArrowLeft, ArrowRight, Check, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import { faq, mailto, services, steps } from "@/lib/services";
+import { faq, services, steps } from "@/lib/services";
+import { useEffect } from "react";
+import { useSiteInfo } from "@/hooks/use-public-api";
 
 const Servicos = () => {
+  const { data: site } = useSiteInfo();
+  const serviceList = site.services?.length ? site.services : services;
+  const email = site.public_email || "pedrosakamoto27@gmail.com";
+  const makeMailto = (subject = "Orçamento de projeto") => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+
+  useEffect(() => {
+    const title = "Serviços de desenvolvimento | Pedro Sakamoto";
+    const description = "Sites, automações, bots e APIs com Pix. Veja escopo, valores, prazos e projetos de Pedro Sakamoto.";
+    const previousTitle = document.title;
+    const previousDescription = document.querySelector('meta[name="description"]')?.getAttribute("content");
+    const previousOgTitle = document.querySelector('meta[property="og:title"]')?.getAttribute("content");
+    const previousOgDescription = document.querySelector('meta[property="og:description"]')?.getAttribute("content");
+    const previousOgUrl = document.querySelector('meta[property="og:url"]')?.getAttribute("content");
+    const previousCanonical = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", "https://www.pedrosakamoto.site/servicos");
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://www.pedrosakamoto.site/servicos");
+    return () => {
+      document.title = previousTitle;
+      if (previousDescription) document.querySelector('meta[name="description"]')?.setAttribute("content", previousDescription);
+      if (previousOgTitle) document.querySelector('meta[property="og:title"]')?.setAttribute("content", previousOgTitle);
+      if (previousOgDescription) document.querySelector('meta[property="og:description"]')?.setAttribute("content", previousOgDescription);
+      if (previousOgUrl) document.querySelector('meta[property="og:url"]')?.setAttribute("content", previousOgUrl);
+      if (previousCanonical) document.querySelector('link[rel="canonical"]')?.setAttribute("href", previousCanonical);
+    };
+  }, []);
   return (
     <>
       <header className="case-topbar">
@@ -13,7 +44,7 @@ const Servicos = () => {
           <Link to="/" className="case-back">
             <ArrowLeft size={16} /> Início
           </Link>
-          <a className="btn btn-outline" href={mailto()}>
+          <a className="btn btn-outline" href={makeMailto()}>
             <Mail size={16} /> Orçamento
           </a>
         </div>
@@ -39,7 +70,7 @@ const Servicos = () => {
           </div>
 
           <div className="services-detail-grid">
-            {services.map((service) => (
+            {serviceList.map((service) => (
               <article key={service.id} className="service-detail" data-reveal>
                 <div className="service-detail-head">
                   <div>
@@ -63,7 +94,7 @@ const Servicos = () => {
                   <span className="service-delivery">entrega em {service.delivery}</span>
                   <a
                     className="service-link"
-                    href={mailto(`Orçamento: ${service.title}`)}
+                    href={makeMailto(`Orçamento: ${service.title}`)}
                   >
                     Quero esse <ArrowRight size={14} />
                   </a>
@@ -106,7 +137,7 @@ const Servicos = () => {
               </p>
             </div>
             <div className="services-contact-actions">
-              <a className="btn btn-primary" href={mailto("Quero um orçamento")}>
+              <a className="btn btn-primary" href={makeMailto("Quero um orçamento")}>
                 <Mail size={16} /> Enviar e-mail
               </a>
               <Link className="btn btn-outline" to="/#projects">

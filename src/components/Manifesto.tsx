@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
+import { useSiteInfo } from "@/hooks/use-public-api";
 
 /**
  * Manifesto: a frase grande antes do meu raio-x.
  * Aparece com clip-path wipe, como corte de filme.
  */
 const Manifesto = () => {
+  const { data: site } = useSiteInfo();
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -35,14 +37,8 @@ const Manifesto = () => {
     <section id="manifesto" className="manifesto" ref={ref} aria-label="Manifesto">
       <div className="page">
         <p className="manifesto-kicker">( manifesto )</p>
-        <h2 className="manifesto-heavy">
-          Eu construo <em>do banco à tela</em>.
-        </h2>
-        <p className="manifesto-sub">
-          Do pedido que cai na hora ao painel que a equipe usa todo dia —
-          sistema de verdade, não vitrine bonita. Do primeiro commit ao go-live,
-          da modelagem à cobrança Pix.
-        </p>
+        <h2 className="manifesto-heavy">{site.manifesto_title || "Eu construo do banco à tela."}</h2>
+        <p className="manifesto-sub">{site.manifesto_description || "Do primeiro commit ao go-live, da modelagem à cobrança Pix."}</p>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import type { AboutData, Project, SiteInfo, Skill } from "@/types";
+import { services } from "@/lib/services";
 
 export const FALLBACK_SKILLS: Skill[] = [
   { title: "React", category: "Front-End", level: 85, color: "#61dafb" },
@@ -217,6 +218,25 @@ export const FALLBACK_SITE: SiteInfo = {
   location: "Ribeirão Preto, SP",
   availability: "Seg a sex, 13h às 19h · e à noite quando precisa",
   resume_path: "/curriculo",
+  hero_eyebrow: "Aberto a estágio, júnior e freela",
+  hero_cta_projects: "Ver trabalhos ↓",
+  hero_cta_resume: "Currículo PDF ↗",
+  proof_project_count: "15",
+  proof_sold_count: "1",
+  proof_project_label: "Projetos",
+  proof_project_value: "publicados",
+  proof_stack: "React · Node · Java/Spring · Go · Postgres",
+  proof_education: "Eng. da Computação · Unaerp",
+  manifesto_title: "Eu construo do banco à tela.",
+  manifesto_description:
+    "Do pedido que cai na hora ao painel que a equipe usa todo dia — sistema de verdade, do primeiro commit ao go-live.",
+  services_intro: "Preço fixo, escopo claro e prazo combinado. Pagamento no Pix, metade para começar.",
+  services_footer: "Escopo pequeno, bem feito e documentado. Conversamos sobre sua necessidade e fecho prazo e valor antes de começar.",
+  proof_feature: "Kamikaze Bot — vendido, 63 testes",
+  proof_sold_label: "vendido",
+  about_facts: ["Full stack · SaaS · freela", "Ribeirão Preto, SP — remoto", "reconkit · recon para bug bounty"],
+  about_offers: ["SaaS de ponta a ponta", "Bots de WhatsApp que vendem", "APIs com Pix e webhook assinado", "Automação com Playwright", "Sites rápidos e landing pages", "Recon e segurança ofensiva"],
+  services,
 };
 
 export const FALLBACK_GITHUB_REPOS = FALLBACK_PROJECTS.filter(

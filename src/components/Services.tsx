@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { services } from "@/lib/services";
+import { useSiteInfo } from "@/hooks/use-public-api";
 
 /**
  * Serviços — "Two-ended rows".
@@ -8,8 +9,11 @@ import { services } from "@/lib/services";
  * numa coluna larga ao lado. Nada de cartao.
  */
 const Services = () => {
-  const featured = services.filter((service) => service.id !== "ajuste");
-  const ajuste = services.find((service) => service.id === "ajuste");
+  const { data: site } = useSiteInfo();
+  const email = site.public_email || "pedrosakamoto27@gmail.com";
+  const serviceList = site.services?.length ? site.services : services;
+  const featured = serviceList.filter((service) => service.id !== "ajuste");
+  const ajuste = serviceList.find((service) => service.id === "ajuste");
 
   return (
     <section id="servicos" className="band">
@@ -18,7 +22,7 @@ const Services = () => {
         <div className="band-head reveal">
           <h2>Serviços</h2>
           <p>
-            Preço fixo, escopo curto e entrega combinada. Pagamento no Pix, metade para começar.
+            {site.services_intro || "Preço fixo, escopo curto e entrega combinada. Pagamento no Pix, metade para começar."}
           </p>
         </div>
 
@@ -39,7 +43,7 @@ const Services = () => {
 
               <a
                 className="btn btn-ghost btn-sm svc-cta"
-                href={`mailto:pedrosakamoto27@gmail.com?subject=${encodeURIComponent(
+                href={`mailto:${email}?subject=${encodeURIComponent(
                   `Orçamento: ${service.title}`
                 )}`}
               >
@@ -61,7 +65,7 @@ const Services = () => {
               </div>
               <a
                 className="btn btn-ghost btn-sm svc-cta"
-                href={`mailto:pedrosakamoto27@gmail.com?subject=${encodeURIComponent(
+                href={`mailto:${email}?subject=${encodeURIComponent(
                   `Orçamento: ${ajuste.title}`
                 )}`}
               >
@@ -73,8 +77,7 @@ const Services = () => {
 
         <div className="svc-foot reveal">
           <p className="svc-foot-text">
-            Escopo pequeno, bem feito e documentado. Sou júnior e cobro abaixo do mercado de
-            propósito: quero os primeiros clientes e você quer algo que funcione.
+            {site.services_footer || "Escopo pequeno, bem feito e documentado. Conversamos sobre sua necessidade e fecho prazo e valor antes de começar."}
           </p>
           <Link to="/servicos" className="btn btn-primary">
             Ver pacotes e prazos <ArrowRight size={15} />

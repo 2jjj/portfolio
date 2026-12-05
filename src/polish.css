@@ -779,3 +779,18 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep editorial labels readable at phone sizes without losing the mono rhythm. */
+@media (max-width: 560px) {
+  .hero-eyebrow,
+  .hero-status,
+  .hero-strip-minimal dt,
+  .band-kicker,
+  .manifesto-kicker,
+  .ticker-item,
+  .idx-group,
+  .tile-tag,
+  .footer-top-link {
+    font-size: 0.72rem;
+  }
+}

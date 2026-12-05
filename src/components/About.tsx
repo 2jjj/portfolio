@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { useAbout, useSiteInfo } from "@/hooks/use-public-api";
 
 /**
  * About — "Side facts, wide paragraph".
  * Tres pares rotulo/valor na coluna esquerda; o paragrafo abre a secao
  * a partir de 34% da largura. Sem cabecalho, sem cartao.
  */
-const OFFER = [
+const FALLBACK_OFFER = [
   "SaaS de ponta a ponta",
   "Bots de WhatsApp que vendem",
   "APIs com Pix e webhook assinado",
@@ -15,6 +16,8 @@ const OFFER = [
 ];
 
 const About = () => {
+  const { data: about } = useAbout();
+  const { data: site } = useSiteInfo();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -37,10 +40,11 @@ const About = () => {
   }, []);
 
   const facts = [
-    { label: "Atua", value: "Full stack · SaaS · freela" },
-    { label: "Base", value: "Ribeirão Preto, SP — remoto" },
-    { label: "Ciber", value: "reconkit · recon para bug bounty" },
+    { label: "Atua", value: site?.about_facts?.[0] || "Full stack · SaaS · freela" },
+    { label: "Base", value: site?.about_facts?.[1] || `${site?.location || "Ribeirão Preto, SP"} — remoto` },
+    { label: "Ciber", value: site?.about_facts?.[2] || "reconkit · recon para bug bounty" },
   ];
+  const offers = site?.about_offers?.length ? site.about_offers : FALLBACK_OFFER;
 
   return (
     <section id="about" className="band" ref={sectionRef}>
@@ -58,22 +62,13 @@ const About = () => {
             </dl>
 
             <div>
-              <p className="about-copy">
-                Sou desenvolvedor full stack em Ribeirão Preto. Construo SaaS e
-                sistemas web do banco ao painel, com APIs, integração Pix e
-                deploy. Gosto de começar pelo problema e entregar algo que já
-                possa ser usado.
-              </p>
-              <p className="about-copy">
-                Também desenvolvo o reconkit, ferramenta de recon em Python para
-                bug bounty, e automações que uso no meu trabalho. Faço sites, bots
-                e APIs para clientes; veja os serviços e os valores.
-              </p>
+              <p className="about-copy">{about.about_text}</p>
+              <p className="about-copy">{about.about_secondary}</p>
             </div>
           </div>
 
           <ul className="about-offer" aria-label="O que eu faço">
-            {OFFER.map((item, i) => (
+            {offers.map((item, i) => (
               <li key={item}>
                 <span className="num">{String(i + 1).padStart(2, "0")}</span>
                 {item}

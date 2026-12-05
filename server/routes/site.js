@@ -11,7 +11,7 @@ router.get("/", async (_, res, next) => {
   try {
     const { rows } = await pool.query("SELECT key, value FROM site_info");
     const data = {};
-    const jsonKeys = new Set(["skills", "hero_phrases", "resume_data", "resume_data_en"]);
+    const jsonKeys = new Set(["skills", "hero_phrases", "resume_data", "resume_data_en", "about_facts", "about_offers", "services"]);
     for (const row of rows) {
       if (jsonKeys.has(row.key)) {
         try {
@@ -47,6 +47,24 @@ router.put("/", authenticateToken, validate(siteUpdateSchema), async (req, res, 
       "about_secondary",
       "resume_data",
       "resume_data_en",
+      "hero_eyebrow",
+      "hero_cta_projects",
+      "hero_cta_resume",
+      "proof_project_count",
+      "proof_sold_count",
+      "proof_project_label",
+      "proof_project_value",
+      "proof_stack",
+      "proof_education",
+      "manifesto_title",
+      "manifesto_description",
+      "services_intro",
+      "services_footer",
+      "proof_feature",
+      "proof_sold_label",
+      "about_facts",
+      "about_offers",
+      "services",
     ];
 
     for (const key of allowedKeys) {

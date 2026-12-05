@@ -21,6 +21,7 @@ const Hero = () => {
   const description =
     siteData?.hero_description ||
     "Sites, e-commerces, bots de WhatsApp, automações e APIs com Pix — do banco à tela, com deploy.";
+  const resumePath = siteData?.resume_path || "/curriculo";
 
   const handleAnchor = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     if (scrollToHash(href)) event.preventDefault();
@@ -32,7 +33,7 @@ const Hero = () => {
           <p className="hero-eyebrow">
             <span className="hero-status">
               <span className="hero-status-dot" aria-hidden="true" />
-              Aberto a estágio, júnior e freela
+              {siteData?.hero_eyebrow || "Aberto a estágio, júnior e freela"}
             </span>
             <span className="hero-eyebrow-sep" aria-hidden="true">/</span>
             <span>Full stack — {location}</span>
@@ -74,16 +75,16 @@ const Hero = () => {
               className="hero-text-link hero-magnet"
               onClick={(event) => handleAnchor(event, "#projects")}
             >
-              Ver trabalhos ↓
+              {siteData?.hero_cta_projects || "Ver trabalhos ↓"}
             </a>
             <a
               ref={ctaCvRef}
-              href="/curriculo/curriculo-pedro-sakamoto.pdf"
+              href={resumePath === "/curriculo" ? "/curriculo/curriculo-pedro-sakamoto.pdf" : resumePath}
               className="hero-text-link hero-magnet"
               target="_blank"
               rel="noreferrer"
             >
-              Currículo PDF ↗
+              {siteData?.hero_cta_resume || "Currículo PDF ↗"}
             </a>
             <a
               ref={ctaMailRef}
@@ -98,17 +99,17 @@ const Hero = () => {
       <dl className="hero-strip hero-strip-minimal">
         <div>
           <dt>Em produção</dt>
-          <dd>Kamikaze Bot — vendido, 63 testes</dd>
+          <dd>{siteData?.proof_feature || "Kamikaze Bot — vendido, 63 testes"}</dd>
         </div>
         <div>
-          <dt>Projetos</dt>
+          <dt>{siteData?.proof_project_label || "Projetos"}</dt>
           <dd>
-            <span className="num">15</span> publicados · <span className="num">1</span> vendido
+            <span className="num">{siteData?.proof_project_count || "15"}</span> {siteData?.proof_project_value || "publicados"} · <span className="num">{siteData?.proof_sold_count || "1"}</span> {siteData?.proof_sold_label || "vendido"}
           </dd>
         </div>
         <div>
           <dt>Stack</dt>
-          <dd>React · Node · Java/Spring · Go · Postgres</dd>
+          <dd>{siteData?.proof_stack || "React · Node · Java/Spring · Go · Postgres"}</dd>
         </div>
         <div>
           <dt>Atende</dt>
@@ -120,7 +121,7 @@ const Hero = () => {
         </div>
         <div>
           <dt>Estuda</dt>
-          <dd>Eng. da Computação · Unaerp</dd>
+          <dd>{siteData?.proof_education || "Eng. da Computação · Unaerp"}</dd>
         </div>
       </dl>
     </section>

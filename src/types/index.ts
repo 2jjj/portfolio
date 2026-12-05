@@ -56,6 +56,35 @@ export interface SiteInfo {
   resume_path?: string;
   resume_data?: ResumeData;
   resume_data_en?: ResumeData;
+  hero_eyebrow?: string;
+  hero_cta_projects?: string;
+  hero_cta_resume?: string;
+  proof_project_count?: string;
+  proof_sold_count?: string;
+  proof_project_label?: string;
+  proof_project_value?: string;
+  proof_stack?: string;
+  proof_education?: string;
+  manifesto_title?: string;
+  manifesto_description?: string;
+  services_intro?: string;
+  services_footer?: string;
+  proof_feature?: string;
+  proof_sold_label?: string;
+  about_facts?: string[];
+  about_offers?: string[];
+  services?: ServicePackage[];
+}
+
+export interface ServicePackage {
+  id: string;
+  title: string;
+  price: string;
+  unit: string;
+  delivery: string;
+  summary: string;
+  includes: string[];
+  tag?: string;
 }
 
 export interface AboutData {

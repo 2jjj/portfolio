@@ -19,12 +19,55 @@ const ProjectDetail = () => {
   const project = projects.find(
     (item) => item.slug === slug || String(item.id) === slug
   );
+  const projectSlug = project?.slug;
+  const projectTitle = project?.title;
+  const projectSummary = project?.summary;
+  const projectDescription = project?.description;
+  const projectImage = project?.image;
 
   useEffect(() => {
-    document.title = project
-      ? `${project.title} — Case study | Pedro Sakamoto`
+    const title = projectTitle
+      ? `${projectTitle} — Case study | Pedro Sakamoto`
       : "Projeto não encontrado | Pedro Sakamoto";
-  }, [project]);
+    const description = projectTitle
+      ? (projectSummary || projectDescription || "").slice(0, 155)
+      : "Cases de desenvolvimento full stack por Pedro Sakamoto.";
+    const url = projectSlug
+      ? `https://www.pedrosakamoto.site/projetos/${projectSlug}`
+      : "https://www.pedrosakamoto.site";
+    const image = projectImage
+      ? new URL(projectImage, "https://www.pedrosakamoto.site").href
+      : "https://www.pedrosakamoto.site/og-image.png";
+    const meta = [
+      ['meta[name="description"]', "content", description],
+      ['meta[property="og:title"]', "content", title],
+      ['meta[property="og:description"]', "content", description],
+      ['meta[property="og:url"]', "content", url],
+      ['meta[property="og:image"]', "content", image],
+      ['meta[name="twitter:title"]', "content", title],
+      ['meta[name="twitter:description"]', "content", description],
+      ['meta[name="twitter:image"]', "content", image],
+      ['link[rel="canonical"]', "href", url],
+    ] as const;
+    const previous = meta.map(([selector, attribute]) => ({
+      element: document.querySelector(selector),
+      attribute,
+      value: document.querySelector(selector)?.getAttribute(attribute),
+    }));
+    const previousTitle = document.title;
+    document.title = title;
+    meta.forEach(([selector, attribute, value]) => {
+      document.querySelector(selector)?.setAttribute(attribute, value);
+    });
+    return () => {
+      document.title = previousTitle;
+      previous.forEach(({ element, attribute, value }) => {
+        if (!element) return;
+        if (value === null || value === undefined) element.removeAttribute(attribute);
+        else element.setAttribute(attribute, value);
+      });
+    };
+  }, [projectSlug, projectTitle, projectSummary, projectDescription, projectImage]);
 
   if (isLoading) {
     return (
