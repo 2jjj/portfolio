@@ -5,7 +5,6 @@ import About from "@/components/About";
 import Manifesto from "@/components/Manifesto";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
-import Work from "@/components/Work";
 import GitHubSection from "@/components/GitHubSection";
 import Services from "@/components/Services";
 import Contact from "@/components/Contact";
@@ -26,7 +25,6 @@ const Index = () => {
         <Manifesto />
         <Skills />
         <Projects />
-        <Work />
         <GitHubSection />
         <Services />
         <Contact />
