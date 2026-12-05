@@ -1,11 +1,10 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SHEET_RUNS } from "@/lib/sheet";
 import ProjectImage from "@/components/ProjectImage";
 
 type Row = { slug: string; line: string; stack: string };
 
-/** Produtos com cliente ou venda real primeiro; depois o open source. */
 const GROUPS: { label: string; rows: Row[] }[] = [
   {
     label: "Produtos e clientes",
@@ -34,206 +33,56 @@ const GROUPS: { label: string; rows: Row[] }[] = [
   },
 ];
 
-type ListedRun = (typeof SHEET_RUNS)[number] & Row & { group: string };
-
-const runs: ListedRun[] = GROUPS.flatMap((group) =>
-  group.rows.flatMap((row) => {
-    const run = SHEET_RUNS.find((item) => item.slug === row.slug);
-    return run ? [{ ...run, ...row, group: group.label }] : [];
-  })
-);
-
-/**
- * Trabalhos — indice de todos os projetos.
- * Lista a esquerda, capa flutuante a direita que troca com crossfade.
- * A capa so aparece enquanto a banda esta em cena; fora dela, sai de cena.
- */
-const Projects = () => {
-  const [active, setActive] = useState(0);
-  const [live, setLive] = useState(false);
-  const [reveal, setReveal] = useState(false);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const stickyRef = useRef<HTMLElement | null>(null);
-  const activeRef = useRef(0);
-
-  // Entrada das linhas: uma flag React no proprio node — a observer global
-  // adicionaria classes fora do React e a re-render seguinte as pisava.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setReveal(true);
-      return;
-    }
-    const section = sectionRef.current;
-    if (!section) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setReveal(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.05 }
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, []);
-
-  // Mantém apenas a prévia ativa em cache; evita baixar todas as capas de uma vez.
-  useEffect(() => {
-    const source = runs[active]?.frames[0];
-    if (!source) return;
-    const image = new Image();
-    image.decoding = "async";
-    image.src = source;
-  }, [active]);
-
-  useEffect(() => {
-    activeRef.current = active;
-  }, [active]);
-
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const section = sectionRef.current;
-      const frame = stickyRef.current;
-      if (!section || !frame) return;
-
-      const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight;
-
-      // Capa viva apenas enquanto a banda respira na tela.
-      const inView = rect.top < vh * 0.82 && rect.bottom > vh * 0.22;
-      setLive((current) => (current === inView ? current : inView));
-
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (!reduced) {
-        const delta = (rect.top + rect.height / 2 - vh / 2) / vh;
-        frame.style.setProperty("--py", `${Math.max(-30, Math.min(30, -delta * 42)).toFixed(1)}px`);
-      }
-
-      if (rect.bottom < 0 || rect.top > vh) return;
-
-      const rows = section.querySelectorAll<HTMLElement>(".idx-row");
-      const anchor = vh * 0.45;
-      let nearest = activeRef.current;
-      let best = Infinity;
-      rows.forEach((row, index) => {
-        const r = row.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        const dist = Math.abs(r.top + r.height / 2 - anchor);
-        if (dist < best) {
-          best = dist;
-          nearest = index;
-        }
-      });
-      if (best < Infinity && nearest !== activeRef.current) setActive(nearest);
-    };
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  const spot = (event: React.PointerEvent<HTMLElement>) => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const rect = section.getBoundingClientRect();
-    section.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-    section.style.setProperty("--my", `${event.clientY - rect.top}px`);
-  };
-
-  return (
-    <section
-      id="projects"
-      className="band band-alt idx-band"
-      ref={sectionRef}
-      onPointerMove={spot}
-    >
-      <div className="page">
-        <p className="band-kicker"><span className="num">03</span>Trabalhos</p>
-        <div className="band-head reveal">
-          <h2>Trabalhos</h2>
-          <p>
-            Quinze projetos principais — de produto vendido a ferramenta de bug
-            bounty. Nenhum rascunho: todos rodaram de verdade.
-          </p>
-        </div>
-
-        <div className="idx-split">
-          <div className="idx-list" role="list">
-          {runs.map((run, i) => (
-            <Fragment key={run.slug}>
-            {(i === 0 || runs[i - 1].group !== run.group) && (
-              <p className="idx-group" role="presentation">
-                <span>{run.group}</span>
-                <span className="num">
-                  {runs.filter((item) => item.group === run.group).length}
-                </span>
-              </p>
-            )}
-            <Link
-              to={`/projetos/${run.slug}`}
-              className={`idx-row ${active === i ? "is-active" : ""} ${reveal ? "is-in" : ""}`}
-              role="listitem"
-              style={{ "--reveal-delay": `${i * 55}ms` } as CSSProperties}
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-            >
-              <span className="idx-num num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="idx-main">
-                <span className="idx-title">{run.title}</span>
-                <span className="idx-line">{run.line}</span>
-              </span>
-              <span className="idx-meta">{run.stack}</span>
-              <span className="idx-year num">{run.year}</span>
-              <span className="idx-go" aria-hidden="true">
-                &#8599;
-              </span>
-            </Link>
-            </Fragment>
-          ))}
-          </div>
-
-          <aside
-            ref={stickyRef}
-            className={`idx-sticky ${live ? "is-live" : ""}`}
-            aria-hidden="true"
-          >
-            <div className="idx-sticky-frame">
-              {runs.map((run, i) => (
-                <figure
-                  key={run.slug}
-                  className={`idx-preview-card ${active === i ? "is-active" : ""}`}
-                  aria-hidden="true"
-                >
-                  <ProjectImage
-                    src={run.frames[0]}
-                    fallbacks={run.frames.slice(1)}
-                    alt=""
-                    loading={active === i ? "eager" : "lazy"}
-                    draggable={false}
-                  />
-                  <figcaption>
-                    <span>{run.title}</span>
-                    <span>{run.stack}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </aside>
-        </div>
+const Projects = () => (
+  <section id="projects" className="band band-alt idx-band">
+    <div className="page">
+      <div className="band-head reveal">
+        <h2>Trabalhos</h2>
+        <p>Quinze projetos principais — de produto vendido a ferramenta de bug bounty. Projetos reais, com telas e código para explorar.</p>
       </div>
-    </section>
-  );
-};
+
+      <div className="idx-project-groups">
+        {GROUPS.map((group, groupIndex) => {
+          const projects = group.rows.flatMap((row) => {
+            const run = SHEET_RUNS.find((item) => item.slug === row.slug);
+            return run ? [{ ...run, ...row }] : [];
+          });
+
+          return (
+            <section className={`idx-project-group ${groupIndex === 0 ? "is-client-work" : "is-open-source"}`} key={group.label} aria-labelledby={`projects-group-${groupIndex}`}>
+              <header className="idx-project-group-head">
+                <h3 id={`projects-group-${groupIndex}`}>{group.label}</h3>
+                <span>{String(projects.length).padStart(2, "0")} projetos</span>
+              </header>
+              <div className="idx-project-grid">
+                {projects.map((project) => (
+                  <Link className="idx-project-card" key={project.slug} to={`/projetos/${project.slug}`}>
+                    <span className="idx-project-image">
+                      <ProjectImage
+                        src={project.frames[0]}
+                        fallbacks={project.frames.slice(1)}
+                        alt={`Captura de tela do projeto ${project.title}`}
+                        loading="lazy"
+                      />
+                      <span className="idx-project-open" aria-hidden="true"><ArrowUpRight size={18} /></span>
+                    </span>
+                    <span className="idx-project-content">
+                      <span className="idx-project-title-row">
+                        <span className="idx-project-title">{project.title}</span>
+                        <span className="idx-project-year">{project.year}</span>
+                      </span>
+                      <span className="idx-project-description">{project.line}</span>
+                      <span className="idx-project-stack">{project.stack}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
 
 export default Projects;

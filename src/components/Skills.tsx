@@ -77,10 +77,9 @@ const Skills = () => {
   return (
     <section id="skills" className="band" ref={sectionRef}>
       <div className="page">
-        <p className="band-kicker"><span className="num">02</span>Stack</p>
         <div className="band-head reveal">
           <h2>Stack</h2>
-          <p>O que uso para tirar produtos do papel, do front-end ao deploy.</p>
+          <p>Familiaridade prática com as ferramentas que uso nos projetos, do front-end ao deploy.</p>
         </div>
 
         <div className={`skill-rows ${visible ? "is-visible" : ""}`}>
@@ -102,12 +101,20 @@ const Skills = () => {
                     style={{ ["--row" as string]: index }}
                   >
                     <span className="skill-name">{item.title}</span>
-                    <span className="skill-value num">{value}</span>
                     <span
-                      className="skill-bar"
-                      style={{ transform: `scaleX(${(item.level / 100) * progress})` }}
-                      aria-hidden="true"
-                    />
+                      className="skill-meter"
+                      role="meter"
+                      aria-label={`Experiência com ${item.title}`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={value}
+                    >
+                      <span
+                        className="skill-bar"
+                        style={{ transform: `scaleX(${(item.level / 100) * progress})` }}
+                      />
+                    </span>
+                    <span className="skill-value num">{value}%</span>
                   </div>
                 );
               })}

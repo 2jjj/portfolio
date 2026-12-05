@@ -530,8 +530,241 @@ body {
   border-color: var(--border);
 }
 
+.skill-rows .skill-group-label {
+  margin-bottom: 0.65rem;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+}
+
+.skill-rows .skill-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name value" "meter meter";
+  align-items: center;
+  gap: 0.55rem 1rem;
+  min-height: 58px;
+  padding: 0.7rem 0;
+  overflow: visible;
+}
+
+.skill-rows .skill-name {
+  grid-area: name;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.skill-rows .skill-value {
+  grid-area: value;
+  min-width: 3.4ch;
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.skill-meter {
+  position: relative;
+  grid-area: meter;
+  display: block;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+
 .skill-bar {
-  background-color: var(--accent);
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  border-radius: inherit;
+  background: var(--grad-accent);
+  box-shadow: none;
+  transition: transform 0.12s linear;
+}
+
+.skill-bar::after {
+  display: none;
+}
+
+.skill-rows.is-visible .skill-row:hover .skill-bar {
+  box-shadow: none;
+}
+
+.idx-project-groups {
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.idx-project-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.idx-project-group-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.idx-project-group-head > span {
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.idx-project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.6vw, 2.5rem) clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.idx-project-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.idx-project-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.idx-project-image > img,
+.idx-project-image > .project-image-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), filter 300ms ease;
+}
+
+.idx-project-card:hover .idx-project-image > img,
+.idx-project-card:focus-visible .idx-project-image > img {
+  transform: scale(1.035);
+}
+
+.idx-project-open {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 180ms ease, transform 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.idx-project-card:hover .idx-project-open,
+.idx-project-card:focus-visible .idx-project-open {
+  opacity: 1;
+  transform: none;
+}
+
+.idx-project-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: var(--radius-card);
+}
+
+.idx-project-content {
+  display: grid;
+  gap: 0.55rem;
+  padding-top: 0.95rem;
+}
+
+.idx-project-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.idx-project-title {
+  color: var(--ink);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  transition: color 180ms ease;
+}
+
+.idx-project-card:hover .idx-project-title,
+.idx-project-card:focus-visible .idx-project-title {
+  color: var(--accent);
+}
+
+.idx-project-year {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.idx-project-description {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.idx-project-stack {
+  color: var(--muted-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .idx-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .idx-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
+  .idx-project-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  .skill-rows .skill-group {
+    margin-top: 2rem;
+  }
 }
 
 .tile-frame,
